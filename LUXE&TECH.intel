@@ -1,1 +1,2755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUXE &amp; TECH — Upper West Region &amp; Global Storefront, Restaurants, Vehicles &amp; Marketplace</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            brand: {
+              900: '#090D16',
+              800: '#111827',
+              700: '#1F2937',
+              accent: '#2563EB',
+              gold: '#D97706',
+              surface: '#F8FAFC',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-card {
+      animation: fadeSlideUp 0.35s ease forwards;
+    }
+    .glass-header {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .hero-gradient {
+      background: linear-gradient(125deg, #090D16 0%, #172033 52%, #1E293B 100%);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-blue-600 selection:text-white">
 
+  <!-- Top Announcement Strip -->
+  <div class="bg-brand-900 text-white text-xs py-2 px-4 text-center tracking-wide flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+    <span class="inline-flex items-center gap-1.5 font-medium text-amber-400">
+      <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+      STRESS-FREE SHOPPING IN UPPER WEST REGION · GHANA CEDIS (GHS ₵) &amp; LOCAL CURRENCIES
+    </span>
+    <span class="hidden sm:inline text-slate-500">|</span>
+    <span class="hidden sm:inline text-slate-300">Wa, Jirapa, Lawra, Nandom, Tumu &amp; Global Delivery</span>
+    <span class="hidden md:inline text-slate-500">|</span>
+    <button onclick="openSellerModal()" class="underline decoration-amber-400/70 hover:text-amber-300 transition font-medium">Open Your Own Store &rarr;</button>
+  </div>
+
+  <!-- Sticky Primary Navigation Header -->
+  <header class="sticky top-0 z-40 glass-header border-b border-slate-200/80 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+
+        <!-- Brand Logo -->
+        <button onclick="selectCategory('all')" class="flex items-center gap-2.5 text-left group shrink-0 focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-brand-900 text-white flex items-center justify-center font-serif font-bold text-lg shadow-sm group-hover:bg-blue-600 transition-colors">
+            L
+          </div>
+          <div>
+            <span class="font-extrabold tracking-tight text-lg text-slate-900 block leading-none">LUXE<span class="text-blue-600">&amp;</span>TECH</span>
+            <span class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold">Upper West &amp; Global</span>
+          </div>
+        </button>
+
+        <!-- Search Bar (Desktop) -->
+        <div class="hidden md:flex flex-1 max-w-xl mx-3">
+          <div class="relative w-full group">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-blue-600 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+            <input
+              id="desktopSearch"
+              type="text"
+              placeholder="Search Wa restaurants, Upland Hotel, Sem-B, sneakers, phones, motorbikes, Ghana..."
+              oninput="handleSearch(this.value)"
+              class="w-full pl-10 pr-16 py-2 bg-slate-100/90 border border-transparent focus:bg-white focus:border-blue-500 rounded-full text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-blue-500/10 transition-all"
+            />
+            <button
+              id="clearSearchBtn"
+              onclick="clearSearch()"
+              class="hidden absolute inset-y-0 right-3 my-auto h-6 px-2 text-xs font-medium text-slate-500 hover:text-slate-800 bg-slate-200/70 rounded-full"
+            >
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Action Controls (Sell Store, Owner Admin, Wishlist, Cart) -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button
+            onclick="openSellerModal()"
+            id="sellerPortalBtn"
+            class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 hover:bg-blue-600 text-white transition shadow-xs"
+            title="Apply to open your own store or manage your approved store"
+          >
+            <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+            <span class="hidden sm:inline" id="sellerPortalBtnLabel">Open Store</span>
+            <span class="sm:hidden">Sell</span>
+            <span id="sellerLiveDot" class="hidden w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          </button>
+
+          <button
+            onclick="openAdminModal()"
+            class="relative inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition"
+            title="Site Owner Approvals Dashboard (PIN: 1234)"
+          >
+            <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            <span class="hidden lg:inline">Approvals</span>
+            <span id="pendingApprovalsBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold text-white bg-amber-600 rounded-full">2</span>
+          </button>
+
+          <button
+            onclick="toggleWishlistDrawer(true)"
+            class="relative p-2 rounded-full text-slate-600 hover:text-rose-600 hover:bg-slate-100 transition-colors"
+            aria-label="Wishlist"
+            title="Saved Items"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            <span id="wishlistBadge" class="hidden absolute -top-0.5 -right-0.5 w-4 h-4 text-[10px] font-bold bg-rose-500 text-white rounded-full flex items-center justify-center">0</span>
+          </button>
+
+          <button
+            onclick="toggleCartDrawer(true)"
+            class="relative flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-medium shadow-sm transition-all active:scale-95"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            <span class="hidden sm:inline">Bag</span>
+            <span id="cartBadge" class="px-1.5 py-0.2 text-[11px] font-bold bg-white text-blue-700 rounded-full">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search Bar -->
+      <div class="pb-3 md:hidden">
+        <div class="relative w-full">
+          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+          <input
+            id="mobileSearch"
+            type="text"
+            placeholder="Search Wa restaurants, sneakers, phones, motorbikes, Ghana..."
+            oninput="handleSearch(this.value)"
+            class="w-full pl-10 pr-4 py-2 bg-slate-100 rounded-full text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+      </div>
+
+      <!-- Category Navigation Bar -->
+      <nav aria-label="Product Categories" class="border-t border-slate-100 py-2.5">
+        <div id="categoryNav" class="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Dynamic Department Hero Banner -->
+  <section id="heroSection" class="hero-gradient text-white relative overflow-hidden">
+    <div class="absolute inset-0 opacity-20 pointer-events-none">
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blue-500 blur-3xl"></div>
+      <div class="absolute bottom-0 left-1/4 w-72 h-72 rounded-full bg-amber-500 blur-3xl"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7 space-y-3.5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold tracking-wider uppercase text-amber-300">
+            <span id="heroBadge">UPPER WEST REGION &amp; GLOBAL MARKETPLACE</span>
+          </div>
+          <h1 id="heroTitle" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight">
+            Stress-Free Shopping for Upper West &amp; Beyond.
+          </h1>
+          <p id="heroSubtitle" class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+            Shop sneakers, clothing, home appliances, phones, Upper West restaurants (Wa, Jirapa, Lawra, Tumu, Nandom), and vehicles/motor with ease—every item shows its country name and prices directly in that country’s currency, including Ghana Cedis (GHS).
+          </p>
+          <div class="pt-1 flex flex-wrap items-center gap-2.5">
+            <button onclick="scrollToProducts()" class="px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-600/30 transition-all active:scale-95">
+              Shop Now
+            </button>
+            <button onclick="selectCategory('restaurants')" class="px-4 py-2.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-semibold text-sm transition-all">
+              Upper West Restaurants 🍽️
+            </button>
+            <button onclick="selectCategory('vehicles-motor')" class="px-4 py-2.5 rounded-full bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 font-semibold text-sm transition-all">
+              Vehicles / Motor 🏍️🚗
+            </button>
+            <button onclick="filterByCountryQuick('Ghana')" class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white font-medium text-sm transition-all">
+              🇬🇭 Ghana (GHS)
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Category Spotlight Cards on Desktop -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+          <div onclick="selectCategory('restaurants')" class="cursor-pointer group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all">
+            <span class="text-xs text-emerald-300 font-semibold uppercase tracking-wider">Upper West Dining 🍽️</span>
+            <h3 class="font-bold text-white mt-1 group-hover:text-emerald-300 transition-colors">Wa &amp; UWR Restaurants &rarr;</h3>
+            <p class="text-xs text-slate-300 mt-1">Upland Hotel, Sem-B, Dellagio, Royal Cosy &amp; more</p>
+          </div>
+          <div onclick="selectCategory('vehicles-motor')" class="cursor-pointer group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all">
+            <span class="text-xs text-amber-300 font-semibold uppercase tracking-wider">Transport 🏍️🚗</span>
+            <h3 class="font-bold text-white mt-1 group-hover:text-amber-300 transition-colors">Vehicles / Motor &rarr;</h3>
+            <p class="text-xs text-slate-300 mt-1">Motorbikes, tricycles &amp; cars in GHS</p>
+          </div>
+          <div onclick="selectCategory('new-phones')" class="cursor-pointer group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all">
+            <span class="text-xs text-blue-300 font-semibold uppercase tracking-wider">Flagships 🤳</span>
+            <h3 class="font-bold text-white mt-1 group-hover:text-blue-300 transition-colors">New &amp; Used Phones &rarr;</h3>
+            <p class="text-xs text-slate-300 mt-1">Factory sealed &amp; certified used</p>
+          </div>
+          <div onclick="selectCategory('store')" class="cursor-pointer group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all">
+            <span class="text-xs text-purple-300 font-semibold uppercase tracking-wider">Marketplace 🏬</span>
+            <h3 class="font-bold text-white mt-1 group-hover:text-purple-300 transition-colors">Partner Stores &rarr;</h3>
+            <p class="text-xs text-slate-300 mt-1">Owner-approved vendor shops</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Store Experience Banner (Shown prominently when 'Store 🏬' is active, plus Approved Partner Stores & Upper West Restaurants) -->
+  <section id="storeShowcaseSection" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+    <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Upper West Hubs, Restaurants &amp; Approved Seller Stores 🏬</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Accessible Hubs &amp; Verified Merchant Stores</h2>
+          <p class="text-sm text-slate-500 mt-1">Designed so residents across Wa, Jirapa, Lawra, Nandom, Tumu, and global buyers can shop effortlessly, with every store approved by the site owner.</p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button onclick="openSellerModal()" class="px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-semibold hover:bg-blue-600 transition">
+            + Apply to Open a Store
+          </button>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Owner-Verified Merchants
+          </span>
+        </div>
+      </div>
+
+      <!-- Upper West & Regional Hubs -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/60">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-blue-600 uppercase">Ghana · GHS (₵)</span>
+            <span class="text-xs text-slate-500">Wa Municipal Hub</span>
+          </div>
+          <h3 class="font-bold text-base text-slate-900 mt-1.5">Wa Central Convenience, Dining &amp; Motor Point</h3>
+          <p class="text-xs text-slate-500 mt-1">Fast delivery from Wa restaurants (Sem-B, Upland Hotel, Dellagio, Kumbiehi) plus motorbikes, phones &amp; fashion in Ghana Cedis.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/60">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-blue-600 uppercase">Ghana · GHS (₵)</span>
+            <span class="text-xs text-slate-500">Jirapa · Lawra · Nandom · Tumu</span>
+          </div>
+          <h3 class="font-bold text-base text-slate-900 mt-1.5">Upper West District Express Network</h3>
+          <p class="text-xs text-slate-500 mt-1">Direct ordering from Royal Cosy Hills (Jirapa Safari) and district vendors with zero stress.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/60">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-blue-600 uppercase">United Arab Emirates · AED</span>
+            <span class="text-xs text-slate-500">Dubai &amp; Global</span>
+          </div>
+          <h3 class="font-bold text-base text-slate-900 mt-1.5">International Sourcing &amp; Flagship Desk</h3>
+          <p class="text-xs text-slate-500 mt-1">Direct international items priced in their own country currencies alongside Ghanaian GHS listings.</p>
+        </div>
+      </div>
+
+      <!-- Approved Community & Partner Stores Directory -->
+      <div class="mt-7 pt-6 border-t border-slate-100">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Approved Independent Stores &amp; Restaurants on LUXE &amp; TECH</h3>
+          <span id="approvedStoresCountLabel" class="text-xs font-semibold text-blue-600">6 Live Stores</span>
+        </div>
+        <div id="approvedStoresGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated dynamically from approved stores -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Catalog Section -->
+  <main id="catalogSection" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8">
+
+    <!-- Filter, Country Filter & Sort Toolbar -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200/80">
+      <div>
+        <div class="flex items-center gap-2">
+          <h2 id="currentCategoryTitle" class="text-xl sm:text-2xl font-bold text-slate-900">All Collections</h2>
+          <span id="itemCountBadge" class="px-2.5 py-0.5 text-xs font-semibold bg-slate-200/80 text-slate-700 rounded-full">42 items</span>
+        </div>
+        <p id="activeFilterSummary" class="text-xs text-slate-500 mt-0.5">Every product, Upper West restaurant dish &amp; vehicle/motor item shows its country name and local currency price (including GHS ₵)</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Country Filter Dropdown (Ghana GHS first) -->
+        <select
+          id="countryFilterSelect"
+          onchange="handleCountryFilter(this.value)"
+          class="px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-800 focus:outline-none focus:border-blue-500 cursor-pointer"
+        >
+          <option value="all">All Countries &amp; Currencies</option>
+          <option value="Ghana">🇬🇭 Ghana (GHS ₵)</option>
+          <option value="United Arab Emirates">🇦🇪 United Arab Emirates (AED)</option>
+          <option value="United States">🇺🇸 United States (USD)</option>
+          <option value="United Kingdom">🇬🇧 United Kingdom (GBP)</option>
+          <option value="Japan">🇯🇵 Japan (JPY)</option>
+          <option value="India">🇮🇳 India (INR)</option>
+          <option value="France">🇫🇷 France (EUR)</option>
+          <option value="Saudi Arabia">🇸🇦 Saudi Arabia (SAR)</option>
+          <option value="Canada">🇨🇦 Canada (CAD)</option>
+        </select>
+
+        <!-- Quick Filter Pills -->
+        <button onclick="toggleSpecialFilter('sale')" id="filterSaleBtn" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-white text-slate-700 hover:border-blue-500 transition">
+          On Sale
+        </button>
+        <button onclick="toggleSpecialFilter('freeShipping')" id="filterShipBtn" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-white text-slate-700 hover:border-blue-500 transition">
+          Free Delivery
+        </button>
+        <button onclick="toggleSpecialFilter('warranty')" id="filterWarrantyBtn" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-white text-slate-700 hover:border-blue-500 transition">
+          Certified / Warranty
+        </button>
+
+        <!-- Sort Dropdown -->
+        <select
+          id="sortSelect"
+          onchange="handleSort(this.value)"
+          class="px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-800 focus:outline-none focus:border-blue-500 cursor-pointer"
+        >
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Highest Rated</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Marketplace Product, Restaurant & Vehicle/Motor Grid -->
+    <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4 mt-4">
+      <!-- Cards injected dynamically -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-slate-200/80 mt-6">
+      <div class="w-16 h-16 mx-auto rounded-full bg-slate-100 flex items-center justify-center text-2xl mb-4">🔍</div>
+      <h3 class="text-lg font-bold text-slate-900">No matching items found</h3>
+      <p class="text-sm text-slate-500 max-w-md mx-auto mt-1">Try adjusting your search keywords, switching departments or countries, or clearing active filters.</p>
+      <button onclick="resetAllFilters()" class="mt-5 px-5 py-2.5 rounded-full bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition">
+        Reset All Filters
+      </button>
+    </div>
+  </main>
+
+  <!-- Trust & Value Pillars -->
+  <section class="bg-white border-t border-slate-200/80 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0 font-bold">₵</div>
+          <div>
+            <h4 class="font-bold text-sm text-slate-900">Ghana Cedis (GHS) &amp; Country Currencies</h4>
+            <p class="text-xs text-slate-500 mt-1">Every item states its country and displays prices in that country’s currency, with full support for Ghana Cedis (GHS).</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 font-bold">🍽️</div>
+          <div>
+            <h4 class="font-bold text-sm text-slate-900">Upper West Region Restaurants</h4>
+            <p class="text-xs text-slate-500 mt-1">Order directly from popular spots in Wa, Jirapa, Lawra, Nandom &amp; Tumu in Ghana Cedis (GHS).</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 font-bold">🏍️</div>
+          <div>
+            <h4 class="font-bold text-sm text-slate-900">Vehicles / Motor &amp; Mobility</h4>
+            <p class="text-xs text-slate-500 mt-1">Browse commuter motorbikes, cargo tricycles, and reliable cars suited for Upper West &amp; regional roads.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0 font-bold">🏬</div>
+          <div>
+            <h4 class="font-bold text-sm text-slate-900">Owner-Approved Merchant Stores</h4>
+            <p class="text-xs text-slate-500 mt-1">Independent sellers apply for approval before building and publishing their own storefront.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-brand-900 text-slate-400 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2 text-white">
+          <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center font-serif font-bold text-base">L</div>
+          <span class="font-extrabold text-base tracking-tight">LUXE&amp;TECH</span>
+        </div>
+        <p class="leading-relaxed text-slate-400">Easy, stress-free online shopping built for the Upper West Region of Ghana (Wa, Jirapa, Lawra, Nandom, Tumu) and international shoppers—featuring fashion, appliances, phones, restaurants, vehicles/motor, and owner-approved stores in Ghana Cedis (GHS) &amp; country currencies.</p>
+      </div>
+      <div>
+        <h5 class="text-white font-bold uppercase tracking-wider mb-3">Fashion &amp; Footwear</h5>
+        <ul class="space-y-2">
+          <li><button onclick="selectCategory('men-sneakers')" class="hover:text-white transition">Men sneakers</button></li>
+          <li><button onclick="selectCategory('women-sneakers')" class="hover:text-white transition">Women sneakers</button></li>
+          <li><button onclick="selectCategory('men-clothes')" class="hover:text-white transition">Men clothes 👔👕</button></li>
+          <li><button onclick="selectCategory('women-clothes')" class="hover:text-white transition">Women clothes 👗👘🥻🩲</button></li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="text-white font-bold uppercase tracking-wider mb-3">Tech, Dining, Motor &amp; Stores</h5>
+        <ul class="space-y-2">
+          <li><button onclick="selectCategory('home-appliance')" class="hover:text-white transition">Home appliance 📺</button></li>
+          <li><button onclick="selectCategory('new-phones')" class="hover:text-white transition">New phones 🤳</button></li>
+          <li><button onclick="selectCategory('old-phones')" class="hover:text-white transition">Old and used phones</button></li>
+          <li><button onclick="selectCategory('restaurants')" class="hover:text-white transition">Restaurants 🍽️</button></li>
+          <li><button onclick="selectCategory('vehicles-motor')" class="hover:text-white transition">Vehicles / Motor 🏍️🚗</button></li>
+          <li><button onclick="selectCategory('store')" class="hover:text-white transition">Store 🏬 &amp; Partner Shops</button></li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="text-white font-bold uppercase tracking-wider mb-3">Merchant &amp; Owner Portal</h5>
+        <p class="text-slate-400 mb-3">Want to open a store or restaurant in Upper West (GHS) or another country? Apply for owner approval.</p>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="openSellerModal()" class="px-3.5 py-2 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-500 transition">
+            Open Your Store
+          </button>
+          <button onclick="openAdminModal()" class="px-3.5 py-2 rounded-lg bg-slate-800 text-amber-300 border border-slate-700 font-semibold hover:bg-slate-700 transition">
+            Owner Approvals
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-slate-800 py-5 text-center text-slate-500">
+      &copy; 2026 LUXE &amp; TECH — Upper West Region &amp; Global Storefront. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- ================= SELLER PORTAL & BUILD YOUR OWN STORE MODAL ================= -->
+  <div id="sellerModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/65 backdrop-blur-xs p-3 sm:p-4 flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-100 animate-card">
+      <div class="bg-brand-900 text-white px-6 py-5 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">Merchant Center</span>
+          <h3 class="text-xl font-bold mt-0.5">Build Your Own Store on LUXE &amp; TECH</h3>
+        </div>
+        <button onclick="closeSellerModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">✕</button>
+      </div>
+
+      <div class="flex border-b border-slate-200 bg-slate-50 px-6 pt-3 gap-2">
+        <button id="sellerTabApply" onclick="switchSellerTab('apply')" class="px-4 py-2 text-xs font-bold rounded-t-xl border-t border-x border-slate-200 bg-white text-blue-600 -mb-px">
+          1. Store Application &amp; Status
+        </button>
+        <button id="sellerTabBuilder" onclick="switchSellerTab('builder')" class="px-4 py-2 text-xs font-bold rounded-t-xl text-slate-500 hover:text-slate-800 flex items-center gap-1.5">
+          <span>2. My Seller Studio (Build Store)</span>
+          <span id="builderLockPill" class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-100 text-amber-800">Approval Required</span>
+        </button>
+      </div>
+
+      <!-- Tab 1: Apply to Open a Store -->
+      <div id="sellerApplyPanel" class="p-6 max-h-[75vh] overflow-y-auto">
+        <div id="myStoreStatusBox" class="hidden mb-5 p-4 rounded-2xl border"></div>
+
+        <form id="storeApplicationForm" onsubmit="submitStoreApplication(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Store / Restaurant / Motor Name *</label>
+              <input id="appStoreName" type="text" required placeholder="e.g., Wa Express Motors or Bamahu Kitchen" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Owner Full Name *</label>
+              <input id="appOwnerName" type="text" required placeholder="Your full name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-600" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Contact Phone / Email *</label>
+              <input id="appContact" type="text" required placeholder="+233 ... / merchant@domain.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Country (Sets Currency) *</label>
+              <select id="appCountry" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-blue-600">
+                <option value="Ghana">Ghana (GHS ₵)</option>
+                <option value="United Arab Emirates">United Arab Emirates (AED)</option>
+                <option value="United States">United States (USD)</option>
+                <option value="United Kingdom">United Kingdom (GBP)</option>
+                <option value="Japan">Japan (JPY)</option>
+                <option value="India">India (INR)</option>
+                <option value="France">France (EUR)</option>
+                <option value="Saudi Arabia">Saudi Arabia (SAR)</option>
+                <option value="Canada">Canada (CAD)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Primary Department *</label>
+              <select id="appCategory" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-blue-600">
+                <option value="men-sneakers">Men sneakers</option>
+                <option value="women-sneakers">Women sneakers</option>
+                <option value="men-clothes">Men clothes 👔👕</option>
+                <option value="women-clothes">Women clothes 👗👘🥻🩲</option>
+                <option value="home-appliance">Home appliance 📺</option>
+                <option value="new-phones">New phones 🤳</option>
+                <option value="old-phones">Old and used phones</option>
+                <option value="restaurants">Restaurants 🍽️</option>
+                <option value="vehicles-motor">Vehicles / Motor 🏍️🚗</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Store Tagline &amp; Town / Location *</label>
+            <input id="appTagline" type="text" required placeholder="e.g., Serving Wa, Jirapa, Lawra & Tumu with meals, motors & daily essentials in GHS" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-600" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Business / ID Verification Note *</label>
+            <textarea id="appVerificationNote" rows="2" required placeholder="Provide business registration, town in Upper West/country, or supplier details for owner review..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-600"></textarea>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200/80 rounded-xl p-3 text-xs text-amber-900 flex items-start gap-2.5">
+            <span class="text-base leading-none">🛡️</span>
+            <span><strong>Owner Gatekeeping Policy:</strong> Your store application goes to the website owner for approval. Once approved in the <em>Approvals</em> panel, your Store Builder unlocks and prices automatically follow your chosen country’s currency (such as <strong>GHS ₵</strong> for Ghana).</span>
+          </div>
+
+          <div class="flex items-center justify-end gap-2 pt-2">
+            <button type="button" onclick="closeSellerModal()" class="px-4 py-2.5 rounded-full text-xs font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
+            <button type="submit" class="px-6 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md transition">
+              Submit Store for Owner Approval
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tab 2: My Seller Studio (Locked until Approved by Owner) -->
+      <div id="sellerBuilderPanel" class="hidden p-6 max-h-[75vh] overflow-y-auto">
+        <div id="builderLockedView" class="text-center py-8 px-4">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-3">🔒</div>
+          <h4 class="text-lg font-bold text-slate-900">Store Builder Locked — Awaiting Owner Approval</h4>
+          <p id="builderLockMessage" class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto mt-1.5">
+            Submit your store application first. Once the site owner approves your store, you can customize your storefront and publish items live.
+          </p>
+          <div class="mt-5 flex flex-wrap justify-center gap-2">
+            <button onclick="switchSellerTab('apply')" class="px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-semibold hover:bg-blue-600 transition">
+              Go to Store Application
+            </button>
+            <button onclick="closeSellerModal(); openAdminModal();" class="px-4 py-2 rounded-full bg-amber-100 text-amber-900 text-xs font-semibold hover:bg-amber-200 transition">
+              Open Owner Approvals Panel
+            </button>
+          </div>
+        </div>
+
+        <div id="builderUnlockedView" class="hidden space-y-5">
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">✓ Approved &amp; Live Storefront</span>
+              <h4 id="studioStoreTitle" class="text-base font-bold text-slate-900">Your Store Name</h4>
+              <p id="studioStoreSub" class="text-xs text-slate-600">Verified Seller · Publishing directly to the marketplace</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold">ACTIVE</span>
+          </div>
+
+          <form onsubmit="publishSellerProduct(event)" class="space-y-3.5 border border-slate-200 rounded-2xl p-4 bg-slate-50/70">
+            <h5 class="text-sm font-bold text-slate-900">+ Publish New Item, Meal or Vehicle/Motor</h5>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Item / Meal / Motor Title *</label>
+                <input id="newProdName" type="text" required placeholder="e.g., Haojue 125cc Motor or Tuo Zaafi Bowl" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-blue-600" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Country (Sets Currency) *</label>
+                <select id="newProdCountry" onchange="updateStudioCurrencyHint()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-blue-600">
+                  <option value="Ghana">Ghana (GHS ₵)</option>
+                  <option value="United Arab Emirates">United Arab Emirates (AED)</option>
+                  <option value="United States">United States (USD)</option>
+                  <option value="United Kingdom">United Kingdom (GBP)</option>
+                  <option value="Japan">Japan (JPY)</option>
+                  <option value="India">India (INR)</option>
+                  <option value="France">France (EUR)</option>
+                  <option value="Saudi Arabia">Saudi Arabia (SAR)</option>
+                  <option value="Canada">Canada (CAD)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Category *</label>
+                <select id="newProdCategory" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-blue-600">
+                  <option value="men-sneakers">Men sneakers</option>
+                  <option value="women-sneakers">Women sneakers</option>
+                  <option value="men-clothes">Men clothes 👔👕</option>
+                  <option value="women-clothes">Women clothes 👗👘🥻🩲</option>
+                  <option value="home-appliance">Home appliance 📺</option>
+                  <option value="new-phones">New phones 🤳</option>
+                  <option value="old-phones">Old and used phones</option>
+                  <option value="restaurants">Restaurants 🍽️</option>
+                  <option value="vehicles-motor">Vehicles / Motor 🏍️🚗</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label id="newProdPriceLabel" class="block text-[11px] font-bold text-slate-700 mb-1">Price (in GHS) *</label>
+                <input id="newProdPrice" type="number" min="1" step="0.01" required placeholder="450" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-blue-600" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Town / Condition / Tag</label>
+                <input id="newProdBadge" type="text" placeholder="e.g., Wa · Fresh Dish or Brand New" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-blue-600" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Variants / Portions (comma sep.)</label>
+                <input id="newProdOptions" type="text" placeholder="125cc, 150cc or Regular, Large" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-blue-600" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Image URL (optional)</label>
+              <input id="newProdImage" type="url" placeholder="https://images.unsplash.com/..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-blue-600" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Short Description *</label>
+              <input id="newProdDesc" type="text" required placeholder="Describe specs, meal details, or town availability in Upper West..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-blue-600" />
+            </div>
+
+            <button type="submit" class="w-full py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition">
+              Publish Item Live in Country Currency
+            </button>
+          </form>
+
+          <div>
+            <h5 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Your Published Store Items</h5>
+            <div id="sellerOwnProductsList" class="space-y-2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SITE OWNER ADMIN APPROVALS MODAL ================= -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/65 backdrop-blur-xs p-3 sm:p-4 flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-100 animate-card">
+      <div class="bg-slate-900 text-white px-6 py-5 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">Platform Owner Control</span>
+          <h3 class="text-xl font-bold mt-0.5">Store Creation Approvals</h3>
+        </div>
+        <button onclick="closeAdminModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">✕</button>
+      </div>
+
+      <div id="adminPinGate" class="p-6 text-center space-y-4">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl">🔑</div>
+        <div>
+          <h4 class="text-base font-bold text-slate-900">Enter Website Owner PIN</h4>
+          <p class="text-xs text-slate-500 mt-1">Only you (the website owner) can approve or reject store creation requests. <span class="font-semibold text-slate-700">(Demo PIN: 1234)</span></p>
+        </div>
+        <form onsubmit="unlockAdminDashboard(event)" class="max-w-xs mx-auto flex gap-2">
+          <input id="adminPinInput" type="password" maxlength="8" placeholder="PIN (1234)" class="flex-1 px-4 py-2 rounded-full border border-slate-300 text-center text-sm font-bold tracking-widest focus:outline-none focus:border-blue-600" />
+          <button type="submit" class="px-5 py-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">Unlock</button>
+        </form>
+        <p id="adminPinError" class="hidden text-xs font-semibold text-rose-600">Incorrect PIN. Try 1234.</p>
+      </div>
+
+      <div id="adminDashboardContent" class="hidden p-6 max-h-[75vh] overflow-y-auto space-y-5">
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200/70">
+            <span id="statPendingCount" class="text-xl font-extrabold text-amber-700 block">2</span>
+            <span class="text-[11px] font-semibold text-amber-900">Pending Review</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200/70">
+            <span id="statApprovedCount" class="text-xl font-extrabold text-emerald-700 block">6</span>
+            <span class="text-[11px] font-semibold text-emerald-900">Approved Stores</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-100 border border-slate-200">
+            <span id="statRejectedCount" class="text-xl font-extrabold text-slate-700 block">0</span>
+            <span class="text-[11px] font-semibold text-slate-600">Rejected</span>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Store Applications Queue</h4>
+          <div id="adminApplicationsList" class="space-y-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= QUICK VIEW PRODUCT / RESTAURANT / VEHICLE MODAL ================= -->
+  <div id="quickViewModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs p-4 flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-100 relative animate-card">
+      <button onclick="closeQuickView()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center font-bold transition">
+        ✕
+      </button>
+      <div id="quickViewContent" class="grid grid-cols-1 md:grid-cols-2"></div>
+    </div>
+  </div>
+
+  <!-- ================= SLIDE-OVER SHOPPING CART DRAWER ================= -->
+  <div id="cartDrawer" class="hidden fixed inset-0 z-50 overflow-hidden">
+    <div onclick="toggleCartDrawer(false)" class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity"></div>
+    <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
+      <div class="w-screen max-w-md bg-white shadow-2xl flex flex-col justify-between">
+        <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Shopping Bag</h3>
+            <p id="cartSubtext" class="text-xs text-slate-500">0 items selected</p>
+          </div>
+          <button onclick="toggleCartDrawer(false)" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">✕</button>
+        </div>
+
+        <div class="px-6 py-3 bg-blue-50/70 border-b border-blue-100">
+          <div class="flex justify-between text-xs font-medium text-blue-900 mb-1.5">
+            <span id="shippingPromoText">Priced cleanly in each item’s country currency</span>
+            <span id="shippingPercentText">100%</span>
+          </div>
+          <div class="w-full h-1.5 bg-blue-200/70 rounded-full overflow-hidden">
+            <div id="shippingProgressBar" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto px-6 py-4 space-y-4"></div>
+
+        <div id="cartFooter" class="border-t border-slate-200 px-6 py-5 bg-slate-50 space-y-3">
+          <div class="flex gap-2">
+            <input id="promoInput" type="text" placeholder="Promo code (try LUXE20)" class="flex-1 px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500 uppercase" />
+            <button onclick="applyPromoCode()" class="px-3.5 py-2 bg-slate-900 text-white text-xs font-semibold rounded-lg hover:bg-slate-800 transition">Apply</button>
+          </div>
+          <p id="promoFeedback" class="hidden text-xs font-medium"></p>
+
+          <div id="cartTotalsByCurrency" class="space-y-1.5 text-sm pt-1"></div>
+
+          <button onclick="handleCheckout()" class="w-full py-3.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-lg shadow-blue-600/25 transition active:scale-98">
+            Proceed to Stress-Free Checkout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SLIDE-OVER WISHLIST DRAWER ================= -->
+  <div id="wishlistDrawer" class="hidden fixed inset-0 z-50 overflow-hidden">
+    <div onclick="toggleWishlistDrawer(false)" class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs"></div>
+    <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
+      <div class="w-screen max-w-md bg-white shadow-2xl flex flex-col justify-between">
+        <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Saved Wishlist</h3>
+            <p class="text-xs text-slate-500">Items you hearted across departments, dining &amp; motor</p>
+          </div>
+          <button onclick="toggleWishlistDrawer(false)" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">✕</button>
+        </div>
+        <div id="wishlistItemsContainer" class="flex-1 overflow-y-auto px-6 py-4 space-y-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-slate-900 text-white px-4 py-2.5 rounded-full shadow-xl text-xs font-semibold flex items-center gap-2 border border-slate-700">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toastMessage">Added to bag</span>
+    </div>
+  </div>
+
+  <script>
+    // ==================== 1. COUNTRY CURRENCY MAPPING (Ghana Cedis GHS included) ====================
+    const COUNTRY_CURRENCIES = {
+      'Ghana': { code: 'GHS', symbol: 'GH₵ ', flag: '🇬🇭', decimals: 2 },
+      'United Arab Emirates': { code: 'AED', symbol: 'AED ', flag: '🇦🇪', decimals: 2 },
+      'United States': { code: 'USD', symbol: '$', flag: '🇺🇸', decimals: 2 },
+      'United Kingdom': { code: 'GBP', symbol: '£', flag: '🇬🇧', decimals: 2 },
+      'Japan': { code: 'JPY', symbol: '¥', flag: '🇯🇵', decimals: 0 },
+      'India': { code: 'INR', symbol: '₹', flag: '🇮🇳', decimals: 0 },
+      'France': { code: 'EUR', symbol: '€', flag: '🇫🇷', decimals: 2 },
+      'Saudi Arabia': { code: 'SAR', symbol: 'SAR ', flag: '🇸🇦', decimals: 2 },
+      'Canada': { code: 'CAD', symbol: 'CA$', flag: '🇨🇦', decimals: 2 }
+    };
+
+    function getCountryCurrency(country) {
+      return COUNTRY_CURRENCIES[country] || { code: 'GHS', symbol: 'GH₵ ', flag: '🇬🇭', decimals: 2 };
+    }
+
+    function formatCountryPrice(amount, country) {
+      const curr = getCountryCurrency(country);
+      const num = Number(amount) || 0;
+      const formatted = num.toLocaleString(undefined, {
+        minimumFractionDigits: curr.decimals,
+        maximumFractionDigits: curr.decimals
+      });
+      return `${curr.symbol}${formatted}`;
+    }
+
+    // ==================== 2. CATEGORIES (All 9 Requested + Restaurants 🍽️ + Vehicles / Motor 🏍️🚗) ====================
+    const CATEGORIES = [
+      {
+        id: 'all',
+        label: 'All',
+        badge: 'UPPER WEST REGION & GLOBAL MARKETPLACE',
+        title: 'Stress-Free Shopping for Upper West & Beyond.',
+        subtitle: 'Shop sneakers, clothing, home appliances, phones, Upper West restaurants (Wa, Jirapa, Lawra, Tumu, Nandom), and vehicles/motor—with every item displaying its country name and local currency price.'
+      },
+      {
+        id: 'store',
+        label: 'Store 🏬',
+        badge: 'UPPER WEST HUBS & APPROVED SHOPS 🏬',
+        title: 'Accessible Hubs & Verified Merchant Stores.',
+        subtitle: 'Easy pickup & delivery points across Wa, Jirapa, Lawra, Nandom & Tumu plus merchant stores approved by the site owner.'
+      },
+      {
+        id: 'men-sneakers',
+        label: 'Men sneakers',
+        badge: 'MEN’S FOOTWEAR VAULT',
+        title: 'Iconic Men’s Sneakers & Performance Runners.',
+        subtitle: 'Sculpted court silhouettes and daily runners priced in each item’s country currency.'
+      },
+      {
+        id: 'women-sneakers',
+        label: 'Women sneakers',
+        badge: 'WOMEN’S FOOTWEAR EDIT',
+        title: 'Elevated Women’s Sneakers & Everyday Icons.',
+        subtitle: 'Featherlight runners, suede terrace classics, and platform sneakers in local country currencies.'
+      },
+      {
+        id: 'men-clothes',
+        label: 'Men clothes 👔👕',
+        badge: 'MENSWEAR & TAILORING 👔👕',
+        title: 'Sharp Tailoring & Luxury Menswear Essentials.',
+        subtitle: 'Blazers, cotton tees, dress shirts, and trousers priced in local country currencies.'
+      },
+      {
+        id: 'women-clothes',
+        label: 'Women clothes 👗👘🥻🩲',
+        badge: 'WOMENSWEAR & COUTURE 👗👘🥻🩲',
+        title: 'Effortless Dresses, Silk Kimonos & Intimates.',
+        subtitle: 'Dresses, wraps, sarees, and everyday comfort essentials in country currencies.'
+      },
+      {
+        id: 'home-appliance',
+        label: 'Home appliance 📺',
+        badge: 'SMART HOME & LIVING 📺',
+        title: 'Next-Gen Home Appliances & Cinema Displays.',
+        subtitle: 'Smart TVs, espresso machines, air purifiers, and home appliances.'
+      },
+      {
+        id: 'new-phones',
+        label: 'New phones 🤳',
+        badge: 'BRAND NEW FLAGSHIPS 🤳',
+        title: 'Factory-Sealed Flagship Smartphones.',
+        subtitle: 'Latest 5G smartphones with manufacturer warranty in local country currencies.'
+      },
+      {
+        id: 'old-phones',
+        label: 'Old and used phones',
+        badge: 'CERTIFIED PRE-OWNED & USED',
+        title: 'Certified Used & Refurbished Smartphones.',
+        subtitle: 'Tested pre-owned smartphones with verified battery health and warranty.'
+      },
+      {
+        id: 'restaurants',
+        label: 'Restaurants 🍽️',
+        badge: 'UPPER WEST REGION & GLOBAL RESTAURANTS 🍽️',
+        title: 'Upper West Restaurants & Signature Dishes.',
+        subtitle: 'Order directly from well-known Upper West spots—Upland Hotel Restaurant (Wa), Sem-B Fast Food (Wa), Dellagio Hotel Restaurant (Wa), Kumbiehi Forest Lodge & Restaurant (Wa), Royal Cosy Hills Safari Restaurant (Jirapa), and more in Ghana Cedis (GHS).'
+      },
+      {
+        id: 'vehicles-motor',
+        label: 'Vehicles / Motor 🏍️🚗',
+        badge: 'MOTORBIKES, TRICYCLES & VEHICLES 🏍️🚗',
+        title: 'Reliable Motorbikes, Tricycles & Vehicles.',
+        subtitle: 'Commuter motorbikes, cargo tricycles, and passenger vehicles built for Upper West & regional roads in local currency.'
+      }
+    ];
+
+    // ==================== 3. CURATED CATALOG (Including Real Upper West Region Restaurants in Ghana GHS) ====================
+    const INITIAL_PRODUCTS = [
+      // MEN SNEAKERS (4)
+      {
+        id: 101,
+        name: 'AeroStride Court Low Leather Sneakers',
+        category: 'men-sneakers',
+        country: 'Ghana',
+        price: 890,
+        oldPrice: 1050,
+        rating: 4.9,
+        reviews: 312,
+        badge: 'Upper West Favorite',
+        storeName: 'Wa Style & Sole',
+        freeShipping: true,
+        warranty: false,
+        options: ['EU 41', 'EU 42', 'EU 43', 'EU 44', 'EU 45'],
+        image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80',
+        description: 'Durable leather court sneakers in Wa, Ghana (GHS) with cushioned sole for daily wear.'
+      },
+      {
+        id: 102,
+        name: 'CarbonPulse Nitro Marathon Runner',
+        category: 'men-sneakers',
+        country: 'United States',
+        price: 210,
+        oldPrice: null,
+        rating: 4.8,
+        reviews: 189,
+        badge: 'New Drop',
+        storeName: 'LUXE & TECH Flagship',
+        freeShipping: true,
+        warranty: false,
+        options: ['US 8.5', 'US 9', 'US 10', 'US 11'],
+        image: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=800&q=80',
+        description: 'Engineered kinetic mesh and responsive propulsion plate from United States.'
+      },
+      {
+        id: 103,
+        name: 'Heritage Retro High-Top OG',
+        category: 'men-sneakers',
+        country: 'United Kingdom',
+        price: 195,
+        oldPrice: 225,
+        rating: 4.9,
+        reviews: 428,
+        badge: 'Limited',
+        storeName: 'KickVault Originals',
+        freeShipping: true,
+        warranty: false,
+        options: ['UK 7', 'UK 8', 'UK 9', 'UK 10'],
+        image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80',
+        description: 'Iconic ankle-collar high-top in tumbled leather with vintage sail midsole.'
+      },
+      {
+        id: 104,
+        name: 'UrbanTrek Suede Trail Sneaker',
+        category: 'men-sneakers',
+        country: 'United Arab Emirates',
+        price: 620,
+        oldPrice: null,
+        rating: 4.7,
+        reviews: 94,
+        badge: null,
+        storeName: 'LUXE & TECH Flagship',
+        freeShipping: true,
+        warranty: false,
+        options: ['EU 41', 'EU 42', 'EU 43', 'EU 44'],
+        image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=80',
+        description: 'Brushed suede sneaker in United Arab Emirates with high-traction outsole.'
+      },
+
+      // WOMEN SNEAKERS (4)
+      {
+        id: 201,
+        name: 'CloudLift Pastel Platform Sneaker',
+        category: 'women-sneakers',
+        country: 'Ghana',
+        price: 760,
+        oldPrice: 890,
+        rating: 4.9,
+        reviews: 276,
+        badge: 'Trending in Wa',
+        storeName: 'Wa Style & Sole',
+        freeShipping: true,
+        warranty: false,
+        options: ['EU 37', 'EU 38', 'EU 39', 'EU 40'],
+        image: 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=800&q=80',
+        description: 'Comfortable stacked platform sneaker in Ghana (GHS) with soft inner cushioning.'
+      },
+      {
+        id: 202,
+        name: 'VelvetRose Knit Slip-On Runner',
+        category: 'women-sneakers',
+        country: 'United States',
+        price: 138,
+        oldPrice: null,
+        rating: 4.8,
+        reviews: 164,
+        badge: 'Featherlight',
+        storeName: 'LUXE & TECH Flagship',
+        freeShipping: true,
+        warranty: false,
+        options: ['US 6', 'US 6.5', 'US 7', 'US 8', 'US 8.5'],
+        image: 'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=800&q=80',
+        description: 'Breathable stretch knit slip-on trainer built for effortless movement.'
+      },
+      {
+        id: 203,
+        name: 'Lumina Chunky Dad Trainer',
+        category: 'women-sneakers',
+        country: 'France',
+        price: 175,
+        oldPrice: 210,
+        rating: 4.7,
+        reviews: 142,
+        badge: 'Sale',
+        storeName: 'KickVault Originals',
+        freeShipping: true,
+        warranty: false,
+        options: ['EU 37', 'EU 38', 'EU 39', 'EU 40'],
+        image: 'https://images.unsplash.com/photo-1584735175315-9d5df23860e6?auto=format&fit=crop&w=800&q=80',
+        description: 'Sculpted retro-futuristic overlays in pearl white and silver metallic mesh.'
+      },
+      {
+        id: 204,
+        name: 'Suede Court Classic Gum Sole',
+        category: 'women-sneakers',
+        country: 'United Kingdom',
+        price: 119,
+        oldPrice: null,
+        rating: 4.9,
+        reviews: 215,
+        badge: 'Editor Pick',
+        storeName: 'LUXE & TECH Flagship',
+        freeShipping: true,
+        warranty: false,
+        options: ['UK 4', 'UK 5', 'UK 6', 'UK 7'],
+        image: 'https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=800&q=80',
+        description: 'Low-profile terrace sneaker in soft suede finished with a natural gum sole.'
+      },
+
+      // MEN CLOTHES 👔👕 (4)
+      {
+        id: 301,
+        name: 'Savile Tailored Merino Blazer 👔',
+        category: 'men-clothes',
+        country: 'United Kingdom',
+        price: 245,
+        oldPrice: 299,
+        rating: 4.9,
+        reviews: 118,
+        badge: 'Tailored Fit',
+        storeName: 'LUXE & TECH Flagship',
+        freeShipping: true,
+        warranty: false,
+        options: ['S', 'M', 'L', 'XL'],
+        image: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80',
+        description: 'Tailored Merino wool blazer with structured drape and breathable lining.'
+      },
+      {
+        id: 302,
+        name: 'Supima Heavyweight Crewneck Tee 👕',
+        category: 'men-clothes',
+        country: 'Ghana',
+        price: 280,
+        oldPrice: 340,
+        rating: 4.8,
+        reviews: 410,
+        badge: 'Cool Cotton',
+        storeName: 'Wa Style & Sole',
+        freeShipping: false,
+        warranty: false,
+        options: ['S', 'M', 'L', 'XL', 'XXL'],
+        image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80',
+        description: 'Breathable heavyweight cotton crewneck tee in Ghana (GHS) ideal for warm Upper West weather.'
+      },
+      {
+        id: 303,
+        name: 'Oxford Poplin Crisp Dress Shirt 👔',
+        category: 'men-clothes',
+        country: 'United States',
+        price: 98,
+        oldPrice: null,
+        rating: 4.7,
+        reviews: 156,
+        badge: 'Wrinkle-Free',
+        storeName: 'LUXE & TECH Flagship',
+        freeShipping: false,
+        warranty: false,
+        options: ['S', 'M', 'L', 'XL'],
+        image: 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80',
+        description: 'Crisp poplin dress shirt with refined collar and tailored cuffs.'
+      },
+      {
+        id: 304,
+        name: 'Tech-Wool Relaxed Pleated Trousers',
+        category: 'men-clothes',
+        country: 'France',
+        price: 129,
+        oldPrice: 159,
+        rating: 4.8,
+        reviews: 89,
+        badge: 'Sale',
+        storeName: 'LUXE & TECH Flagship',
+        freeShipping: true,
+        warranty: false,
+        options: ['38', '40', '42', '44'],
+        image: 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=800&q=80',
+        description: 'Relaxed pleated trousers with stretch comfort and sharp front creases.'
+      },
+
+      // WOMEN CLOTHES 👗👘🥻🩲 (4)
+      {
+        id: 401,
+        name: 'Silk-Satin Draped Midi Dress 👗',
+        category: 'women-clothes',
+        country: 'Ghana',
+        price: 950,
+        oldPrice: 1180,
+        rating: 4.9,
+        reviews: 204,
+        badge: 'Event Ready',
+        storeName: 'Wa Style & Sole',
+        freeShipping: true,
+        warranty: false,
+        options: ['XS', 'S', 'M', 'L'],
+        image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80',
+        description: 'Elegant draped midi dress priced in Ghana Cedis (GHS) for celebrations and evenings.'
+      },
+      {
+        id: 402,
+        name: 'Botanical Jacquard Kimono Wrap 👘',
+        category: 'women-clothes',
+        country: 'Japan',
+        price: 26800,
+        oldPrice: null,
+        rating: 4.8,
+        reviews: 132,
+        badge: 'Artisan Piece',
+        storeName: 'LUXE & TECH Flagship',
+        freeShipping: true,
+        warranty: false,
+        options: ['Free Size', 'Long Fit'],
+        image: 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=800&q=80',
+        description: 'Woven jacquard kimono wrap from Japan with detachable waist sash.'
+      },
+      {
+        id: 403,
+        name: 'Handloom Zari Festive Silk Saree 🥻',
+        category: 'women-clothes',
+        country: 'India',
+        price: 18500,
+        oldPrice: 22900,
+        rating: 5.0,
+        reviews: 97,
+        badge: 'Heritage Luxe',
+        storeName: 'LUXE & TECH Flagship',
+        freeShipping: true,
+        warranty: false,
+        options: ['6.3m with Blouse'],
+        image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80',
+        description: 'Handloom silk saree from India with traditional zari border and matching blouse piece.'
+      },
+      {
+        id: 404,
+        name: 'Seamless Micro-Modal Lounge & Intimates Set 🩲',
+        category: 'women-clothes',
+        country: 'United Arab Emirates',
+        price: 249,
+        oldPrice: 299,
+        rating: 4.9,
+        reviews: 341,
+        badge: 'Ultra-Soft',
+        storeName: 'LUXE & TECH Flagship',
+        freeShipping: false,
+        warranty: false,
+        options: ['XS', 'S', 'M', 'L', 'XL'],
+        image: 'https://images.unsplash.com/photo-1582533561751-ef6f6ab93a2e?auto=format&fit=crop&w=800&q=80',
+        description: 'Soft seamless micro-modal lounge and intimates set for everyday comfort.'
+      },
+
+      // HOME APPLIANCE 📺 (4)
+      {
+        id: 501,
+        name: 'VisionPro 55" 4K Smart LED TV 📺',
+        category: 'home-appliance',
+        country: 'Ghana',
+        price: 6850,
+        oldPrice: 7900,
+        rating: 4.9,
+        reviews: 512,
+        badge: 'Popular in GHS',
+        storeName: 'Wa Home & Tech Hub',
+        freeShipping: true,
+        warranty: true,
+        options: ['43 Inch', '55 Inch', '65 Inch'],
+        image: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=800&q=80',
+        description: '4K Smart LED TV in Ghana (GHS) with vivid HDR picture, apps, and 12-month warranty.'
+      },
+      {
+        id: 502,
+        name: 'BaristaCrema Dual-Boiler Espresso Machine',
+        category: 'home-appliance',
+        country: 'United States',
+        price: 649,
+        oldPrice: 749,
+        rating: 4.8,
+        reviews: 284,
+        badge: 'Top Rated',
+        storeName: 'LUXE & TECH Flagship',
+        freeShipping: true,
+        warranty: true,
+        options: ['Brushed Steel', 'Matte Black'],
+        image: 'https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=800&q=80',
+        description: 'Dual-boiler espresso machine with integrated grinder and steam wand.'
+      },
+      {
+        id: 503,
+        name: 'PureAir H14 Smart HEPA Air Purifier',
+        category: 'home-appliance',
+        country: 'Saudi Arabia',
+        price: 1049,
+        oldPrice: 1249,
+        rating: 4.8,
+        reviews: 193,
+        badge: 'Quiet 22dB',
+        storeName: 'LUXE & TECH Flagship',
+        freeShipping: true,
+        warranty: true,
+        options: ['Standard (800 sq ft)'],
+        image: 'https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=800&q=80',
+        description: 'H14 HEPA smart air purifier with real-time air quality sensor and quiet night mode.'
+      },
+      {
+        id: 504,
+        name: 'RoboClean LiDAR Self-Emptying Vacuum',
+        category: 'home-appliance',
+        country: 'United Kingdom',
+        price: 429,
+        oldPrice: 519,
+        rating: 4.7,
+        reviews: 229,
+        badge: 'Smart Home',
+        storeName: 'LUXE & TECH Flagship',
+        freeShipping: true,
+        warranty: true,
+        options: ['With Auto-Empty Dock'],
+        image: 'https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=800&q=80',
+        description: 'LiDAR navigation robot vacuum and mop with hands-free auto-empty dock.'
+      },
+
+      // NEW PHONES 🤳 (4)
+      {
+        id: 601,
+        name: 'iPhone 16 Pro Max 256GB (Brand New) 🤳',
+        category: 'new-phones',
+        country: 'Ghana',
+        price: 19800,
+        oldPrice: 21500,
+        rating: 5.0,
+        reviews: 640,
+        badge: 'Factory Sealed',
+        storeName: 'Wa Home & Tech Hub',
+        freeShipping: true,
+        warranty: true,
+        options: ['256GB', '512GB', '1TB'],
+        image: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=800&q=80',
+        description: 'Brand-new sealed smartphone in Ghana (GHS) with 5G support and warranty.'
+      },
+      {
+        id: 602,
+        name: 'Galaxy S25 Ultra AI Titanium (New) 🤳',
+        category: 'new-phones',
+        country: 'United States',
+        price: 1149,
+        oldPrice: 1299,
+        rating: 4.9,
+        reviews: 418,
+        badge: 'Save $150',
+        storeName: 'LUXE & TECH Flagship',
+        freeShipping: true,
+        warranty: true,
+        options: ['256GB', '512GB', '1TB'],
+        image: 'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=800&q=80',
+        description: 'Factory unlocked Ultra 5G smartphone with stylus and high-res quad camera.'
+      },
+      {
+        id: 603,
+        name: 'Pixel 9 Pro XL Obsidian (Brand New) 🤳',
+        category: 'new-phones',
+        country: 'India',
+        price: 109999,
+        oldPrice: 124999,
+        rating: 4.8,
+        reviews: 237,
+        badge: 'AI Camera',
+        storeName: 'LUXE & TECH Flagship',
+        freeShipping: true,
+        warranty: true,
+        options: ['256GB', '512GB'],
+        image: 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=80',
+        description: 'New flagship smartphone with bright OLED display and pro photography suite.'
+      },
+      {
+        id: 604,
+        name: 'Galaxy Z Fold 6 5G Foldable Flagship 🤳',
+        category: 'new-phones',
+        country: 'United Arab Emirates',
+        price: 5999,
+        oldPrice: 6799,
+        rating: 4.8,
+        reviews: 145,
+        badge: 'Foldable',
+        storeName: 'LUXE & TECH Flagship',
+        freeShipping: true,
+        warranty: true,
+        options: ['512GB', '1TB'],
+        image: 'https://images.unsplash.com/photo-1628744876497-eb30460be9f6?auto=format&fit=crop&w=800&q=80',
+        description: 'Foldable 5G smartphone with large inner display and multi-window productivity.'
+      },
+
+      // OLD AND USED PHONES (4)
+      {
+        id: 701,
+        name: 'iPhone 13 128GB — Certified Used (91% Batt)',
+        category: 'old-phones',
+        country: 'Ghana',
+        price: 5950,
+        oldPrice: 6900,
+        rating: 4.9,
+        reviews: 519,
+        badge: 'Grade A+ · 91% Batt',
+        storeName: 'Wa Home & Tech Hub',
+        freeShipping: true,
+        warranty: true,
+        options: ['128GB (Grade A+)', '256GB (Grade A+)'],
+        image: 'https://images.unsplash.com/photo-1632661674596-df8be070a5c5?auto=format&fit=crop&w=800&q=80',
+        description: 'Tested pre-owned iPhone in Ghana (GHS) with strong battery health, unlocked SIM, and warranty.'
+      },
+      {
+        id: 702,
+        name: 'iPhone 14 Pro 256GB — Verified Used',
+        category: 'old-phones',
+        country: 'United States',
+        price: 629,
+        oldPrice: 899,
+        rating: 4.8,
+        reviews: 682,
+        badge: 'Best Value · 94% Batt',
+        storeName: 'LUXE & TECH Certified',
+        freeShipping: true,
+        warranty: true,
+        options: ['128GB (Good)', '256GB (Excellent)'],
+        image: 'https://images.unsplash.com/photo-1678685888221-cda773a3dcdb?auto=format&fit=crop&w=800&q=80',
+        description: 'Verified used smartphone with full diagnostic check, unlocked carrier status, and warranty.'
+      },
+      {
+        id: 703,
+        name: 'Galaxy S23 Ultra 512GB — Refurbished Mint',
+        category: 'old-phones',
+        country: 'United Kingdom',
+        price: 529,
+        oldPrice: 799,
+        rating: 4.9,
+        reviews: 314,
+        badge: 'Mint Used · 93% Batt',
+        storeName: 'Metro Mobile Trade',
+        freeShipping: true,
+        warranty: true,
+        options: ['256GB', '512GB'],
+        image: 'https://images.unsplash.com/photo-1678911820864-e2c567c655d7?auto=format&fit=crop&w=800&q=80',
+        description: 'Mint refurbished Ultra phone in United Kingdom with 93% battery health and 1-year coverage.'
+      },
+      {
+        id: 704,
+        name: 'iPhone 12 Pro Max 256GB — Pre-Owned Deal',
+        category: 'old-phones',
+        country: 'Canada',
+        price: 569,
+        oldPrice: 849,
+        rating: 4.7,
+        reviews: 405,
+        badge: 'Grade A · 89% Batt',
+        storeName: 'Metro Mobile Trade',
+        freeShipping: true,
+        warranty: true,
+        options: ['128GB', '256GB'],
+        image: 'https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=800&q=80',
+        description: 'Pre-owned flagship smartphone in Canada with tested cameras and unlocked network.'
+      },
+
+      // RESTAURANTS 🍽️ (Real Upper West Region Restaurants in Wa, Jirapa, Lawra, Nandom & Tumu + Global)
+      {
+        id: 801,
+        name: 'Upland Hotel Special Tuo Zaafi (TZ) & Guinea Fowl 🍽️',
+        category: 'restaurants',
+        country: 'Ghana',
+        price: 85,
+        oldPrice: 100,
+        rating: 4.9,
+        reviews: 640,
+        badge: 'Wa · Upper West',
+        storeName: 'Upland Hotel Restaurant (Wa)',
+        freeShipping: true,
+        warranty: false,
+        options: ['Single Portion + Guinea Fowl', 'Executive Platter + Soup'],
+        image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+        description: 'Prepared fresh at Upland Hotel Restaurant in Wa, Upper West Region—soft Tuo Zaafi with ayoyo soup and roasted guinea fowl in GHS.'
+      },
+      {
+        id: 802,
+        name: 'Sem-B Assorted Jollof Rice & Grilled Chicken 🍽️',
+        category: 'restaurants',
+        country: 'Ghana',
+        price: 75,
+        oldPrice: null,
+        rating: 4.9,
+        reviews: 785,
+        badge: 'Wa · Town Center',
+        storeName: 'Sem-B Fast Food & Restaurant (Wa)',
+        freeShipping: true,
+        warranty: false,
+        options: ['Regular Pack', 'Jumbo Pack + Coleslaw & Plantain'],
+        image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80',
+        description: 'Popular Wa town favorite from Sem-B Fast Food & Restaurant—spiced Ghanaian jollof rice, grilled chicken, kelewele, and shito in GHS.'
+      },
+      {
+        id: 803,
+        name: 'Dellagio Charcoal Tilapia & Banku Platter 🍽️',
+        category: 'restaurants',
+        country: 'Ghana',
+        price: 110,
+        oldPrice: 130,
+        rating: 4.8,
+        reviews: 412,
+        badge: 'Wa · Kpaguri',
+        storeName: 'Dellagio Hotel Restaurant (Wa)',
+        freeShipping: true,
+        warranty: false,
+        options: ['Medium Tilapia + 2 Banku', 'Large Tilapia + 3 Banku'],
+        image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80',
+        description: 'Freshly grilled Volta tilapia with hot pepper sauce, sliced onions, and banku from Dellagio Hotel Restaurant in Wa (GHS).'
+      },
+      {
+        id: 804,
+        name: 'Royal Cosy Hills Safari Mixed Grill & Fried Rice 🍽️',
+        category: 'restaurants',
+        country: 'Ghana',
+        price: 135,
+        oldPrice: 155,
+        rating: 5.0,
+        reviews: 530,
+        badge: 'Jirapa · Safari Resort',
+        storeName: 'Royal Cosy Hills Safari Restaurant (Jirapa)',
+        freeShipping: true,
+        warranty: false,
+        options: ['Chef Plate (1 Person)', 'Family Safari Platter'],
+        image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+        description: 'Signature grilled bushmeat-style spiced beef, chicken skewers, and special fried rice from Royal Cosy Hills (Jirapa Dubai) in Jirapa, Upper West (GHS).'
+      },
+      {
+        id: 805,
+        name: 'Kumbiehi Forest Lodge Local Fufu & Goat Light Soup 🍽️',
+        category: 'restaurants',
+        country: 'Ghana',
+        price: 90,
+        oldPrice: null,
+        rating: 4.8,
+        reviews: 318,
+        badge: 'Wa · Kumbiehi',
+        storeName: 'Kumbiehi Forest Lodge Restaurant (Wa)',
+        freeShipping: true,
+        warranty: false,
+        options: ['Goat Light Soup', 'Guinea Fowl Groundnut Soup'],
+        image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80',
+        description: 'Traditional pounded fufu served steaming hot with spicy goat light soup at Kumbiehi Forest Lodge & Restaurant in Wa (GHS).'
+      },
+      {
+        id: 806,
+        name: 'Nuoyong Empire Fried Yam, Chichinga & Spicy Wings 🍽️',
+        category: 'restaurants',
+        country: 'Ghana',
+        price: 65,
+        oldPrice: 75,
+        rating: 4.8,
+        reviews: 294,
+        badge: 'Wa · Konta',
+        storeName: 'Nuoyong Empire Hotel Kitchen (Wa)',
+        freeShipping: true,
+        warranty: false,
+        options: ['Evening Combo Box', 'Double Sharing Box'],
+        image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80',
+        description: 'Crispy fried yam chips, suya-spiced beef chichinga skewers, and peppered wings from Nuoyong Empire Hotel Kitchen in Wa (GHS).'
+      },
+      {
+        id: 807,
+        name: 'Lawra & Nandom Black Volta Grilled Catfish & Kenkey 🍽️',
+        category: 'restaurants',
+        country: 'Ghana',
+        price: 80,
+        oldPrice: null,
+        rating: 4.9,
+        reviews: 241,
+        badge: 'Lawra & Nandom',
+        storeName: 'Black Volta Riverside Eatery (Lawra)',
+        freeShipping: true,
+        warranty: false,
+        options: ['Grilled Catfish + Kenkey', 'Grilled Catfish + Fried Yam'],
+        image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80',
+        description: 'Freshly caught Black Volta catfish seasoned with northern spices, served with kenkey and green pepper sauce in Lawra/Nandom (GHS).'
+      },
+      {
+        id: 808,
+        name: 'Tumu Sissala Special Waakye & Wele Full Pack 🍽️',
+        category: 'restaurants',
+        country: 'Ghana',
+        price: 55,
+        oldPrice: 65,
+        rating: 4.9,
+        reviews: 367,
+        badge: 'Tumu · Sissala East',
+        storeName: 'Tumu Royal Taste Restaurant (Tumu)',
+        freeShipping: true,
+        warranty: false,
+        options: ['Standard Leaf Pack', 'VIP Full Assorted Pack'],
+        image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80',
+        description: 'Authentic morning & afternoon waakye with gari, spaghetti, boiled egg, wele, fish, and rich stew in Tumu, Upper West Region (GHS).'
+      },
+      {
+        id: 809,
+        name: 'Kyoto Wagyu & Salmon Sashimi Bento 🍽️',
+        category: 'restaurants',
+        country: 'Japan',
+        price: 3850,
+        oldPrice: null,
+        rating: 5.0,
+        reviews: 329,
+        badge: 'Tokyo · Chef Special',
+        storeName: 'Kurogane Kitchen',
+        freeShipping: true,
+        warranty: false,
+        options: ['Standard Bento', 'Deluxe Sashimi Set'],
+        image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80',
+        description: 'Artisanal Japanese bento box with seared wagyu, fresh sashimi, miso soup, and pickled sides in JPY.'
+      },
+      {
+        id: 810,
+        name: 'Soho Truffle Smash Burger & Fries 🍽️',
+        category: 'restaurants',
+        country: 'United Kingdom',
+        price: 18,
+        oldPrice: null,
+        rating: 4.8,
+        reviews: 274,
+        badge: 'London · Hot & Fresh',
+        storeName: 'Soho Burger & Co.',
+        freeShipping: true,
+        warranty: false,
+        options: ['Single Patty', 'Double Patty + Shake'],
+        image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80',
+        description: 'Crisp-edged double smash burger with aged cheddar, black truffle mayo, and rosemary fries in GBP.'
+      },
+
+      // VEHICLES / MOTOR 🏍️🚗 (4)
+      {
+        id: 901,
+        name: 'Haojue 125cc Commuter Motorbike (Brand New) 🏍️',
+        category: 'vehicles-motor',
+        country: 'Ghana',
+        price: 16500,
+        oldPrice: 18000,
+        rating: 4.9,
+        reviews: 245,
+        badge: 'Upper West Road Ready',
+        storeName: 'Wa Motors & Tricycles',
+        freeShipping: true,
+        warranty: true,
+        options: ['125cc Kick/Electric', '150cc Heavy Duty'],
+        image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80',
+        description: 'Fuel-efficient brand-new 125cc motorbike in Ghana (GHS) built for durability across Wa, Jirapa, Lawra, Nandom, and Tumu.'
+      },
+      {
+        id: 902,
+        name: 'Cargo King 3-Wheeler Motor Tricycle 🛺',
+        category: 'vehicles-motor',
+        country: 'Ghana',
+        price: 28500,
+        oldPrice: 31000,
+        rating: 4.9,
+        reviews: 198,
+        badge: 'Business & Farm',
+        storeName: 'Wa Motors & Tricycles',
+        freeShipping: true,
+        warranty: true,
+        options: ['Standard Cargo Bed', 'Heavy Tipper Bed'],
+        image: 'https://images.unsplash.com/photo-1568772585407-9361bd9bf3a8?auto=format&fit=crop&w=800&q=80',
+        description: 'Heavy-duty 3-wheeler motor tricycle in Ghana (GHS) ideal for market goods, farm produce, and daily transport.'
+      },
+      {
+        id: 903,
+        name: 'Toyota Corolla Sedan — Clean Foreign Used 🚗',
+        category: 'vehicles-motor',
+        country: 'Ghana',
+        price: 118000,
+        oldPrice: 126000,
+        rating: 4.8,
+        reviews: 112,
+        badge: 'Clean Title · GHS',
+        storeName: 'Wa Motors & Tricycles',
+        freeShipping: true,
+        warranty: true,
+        options: ['Automatic (Low Mileage)', 'Manual (Economy)'],
+        image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80',
+        description: 'Reliable, fuel-saving sedan priced in Ghana Cedis (GHS) with smooth AC and inspected suspension.'
+      },
+      {
+        id: 904,
+        name: 'Adventure Dual-Sport Motorcycle 🏍️',
+        category: 'vehicles-motor',
+        country: 'United Arab Emirates',
+        price: 24900,
+        oldPrice: 27500,
+        rating: 4.9,
+        reviews: 87,
+        badge: 'All-Terrain',
+        storeName: 'LUXE & TECH Flagship',
+        freeShipping: true,
+        warranty: true,
+        options: ['250cc Adventure', '400cc Touring'],
+        image: 'https://images.unsplash.com/photo-1568772585407-9361bd9bf3a8?auto=format&fit=crop&w=800&q=80',
+        description: 'All-terrain dual-sport motorcycle priced in AED with long-travel suspension.'
+      }
+    ];
+
+    // ==================== 4. STORE & UPPER WEST RESTAURANT APPROVAL STATE ====================
+    const DEFAULT_STORE_APPLICATIONS = [
+      {
+        id: 'store-seed-1',
+        storeName: 'Sem-B Fast Food & Restaurant (Wa)',
+        ownerName: 'Sem-B Hospitality Wa',
+        contact: '+233 24 410 2200',
+        country: 'Ghana',
+        category: 'restaurants',
+        tagline: 'Wa Town Center · Jollof, grilled chicken, fried rice & fast delivery in GHS',
+        verificationNote: 'Wa Municipal Food & Hospitality License #UW-1104.',
+        status: 'approved',
+        submittedAt: '3 days ago',
+        isCurrentUser: false
+      },
+      {
+        id: 'store-seed-2',
+        storeName: 'Upland Hotel Restaurant (Wa)',
+        ownerName: 'Upland Hospitality Group',
+        contact: '+233 20 812 4400',
+        country: 'Ghana',
+        category: 'restaurants',
+        tagline: 'Wa · Tuo Zaafi, guinea fowl, continental & local Ghanaian dishes in GHS',
+        verificationNote: 'Ghana Tourism Authority Licensed Hotel & Restaurant #UW-0082.',
+        status: 'approved',
+        submittedAt: '5 days ago',
+        isCurrentUser: false
+      },
+      {
+        id: 'store-seed-3',
+        storeName: 'Royal Cosy Hills Safari Restaurant (Jirapa)',
+        ownerName: 'Royal Cosy Hills Resort',
+        contact: '+233 50 900 7711',
+        country: 'Ghana',
+        category: 'restaurants',
+        tagline: 'Jirapa · Safari resort dining, mixed grills & family platters in GHS',
+        verificationNote: 'Jirapa Municipal Hospitality Permit #JR-0319.',
+        status: 'approved',
+        submittedAt: '1 week ago',
+        isCurrentUser: false
+      },
+      {
+        id: 'store-seed-4',
+        storeName: 'Dellagio Hotel Restaurant (Wa)',
+        ownerName: 'Dellagio Wa Management',
+        contact: '+233 24 778 9900',
+        country: 'Ghana',
+        category: 'restaurants',
+        tagline: 'Kpaguri, Wa · Charcoal tilapia, banku, grills & continental meals in GHS',
+        verificationNote: 'Wa Municipal Hospitality Permit #UW-0491.',
+        status: 'approved',
+        submittedAt: '1 week ago',
+        isCurrentUser: false
+      },
+      {
+        id: 'store-seed-5',
+        storeName: 'Wa Motors & Tricycles',
+        ownerName: 'Fuseini Mahama',
+        contact: '+233 20 000 3344',
+        country: 'Ghana',
+        category: 'vehicles-motor',
+        tagline: 'Motorbikes, tricycles & vehicles with easy ordering in Ghana Cedis (GHS)',
+        verificationNote: 'Upper West Motor & Transport Dealer #UW-8821.',
+        status: 'approved',
+        submittedAt: '4 days ago',
+        isCurrentUser: false
+      },
+      {
+        id: 'store-seed-6',
+        storeName: 'Wa Style & Sole',
+        ownerName: 'Issahaku Dramani',
+        contact: '+233 24 000 1122',
+        country: 'Ghana',
+        category: 'men-sneakers',
+        tagline: 'Sneakers, cotton tees & dresses in Wa & Upper West (GHS)',
+        verificationNote: 'Wa Municipal Business Permit #UW-4012.',
+        status: 'approved',
+        submittedAt: '2 days ago',
+        isCurrentUser: false
+      },
+      {
+        id: 'store-pending-1',
+        storeName: 'Nandom Cornerstone Grill & Chop Bar',
+        ownerName: 'Cletus Deri',
+        contact: '+233 54 321 8899',
+        country: 'Ghana',
+        category: 'restaurants',
+        tagline: 'Nandom · Fresh TZ, fufu, pork grills & local soups in GHS',
+        verificationNote: 'Nandom Municipal Food Vendor Registration #ND-118.',
+        status: 'pending',
+        submittedAt: 'Just now',
+        isCurrentUser: false
+      },
+      {
+        id: 'store-pending-2',
+        storeName: 'Atelier Noir Couture',
+        ownerName: 'Layla Hassan',
+        contact: 'layla@ateliernoir.co',
+        country: 'France',
+        category: 'women-clothes',
+        tagline: 'Hand-tailored evening dresses & silk wraps in EUR',
+        verificationNote: 'Fashion studio registration #AN-4410.',
+        status: 'pending',
+        submittedAt: '1 hour ago',
+        isCurrentUser: false
+      }
+    ];
+
+    let storeApplications = JSON.parse(localStorage.getItem('luxe_store_apps_v4')) || DEFAULT_STORE_APPLICATIONS;
+    let customProducts = JSON.parse(localStorage.getItem('luxe_custom_products_v4')) || [];
+    let PRODUCTS = [...customProducts, ...INITIAL_PRODUCTS];
+
+    function saveMarketplaceData() {
+      localStorage.setItem('luxe_store_apps_v4', JSON.stringify(storeApplications));
+      localStorage.setItem('luxe_custom_products_v4', JSON.stringify(customProducts));
+      PRODUCTS = [...customProducts, ...INITIAL_PRODUCTS];
+    }
+
+    // ==================== 5. APPLICATION STATE ====================
+    let state = {
+      activeCategory: 'all',
+      selectedCountry: 'all',
+      searchQuery: '',
+      sortBy: 'featured',
+      filters: {
+        sale: false,
+        freeShipping: false,
+        warranty: false
+      },
+      cart: [],
+      wishlist: [801, 802, 901],
+      promoApplied: false,
+      adminUnlocked: false
+    };
+
+    // ==================== 6. INITIALIZATION ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCategoryNav();
+      renderProducts();
+      updateCartUI();
+      updateWishlistBadge();
+      updateApprovalBadges();
+      renderApprovedStoresDirectory();
+    });
+
+    // ==================== 7. NAVIGATION & HERO UPDATES ====================
+    function renderCategoryNav() {
+      const nav = document.getElementById('categoryNav');
+      nav.innerHTML = CATEGORIES.map(cat => {
+        const isActive = state.activeCategory === cat.id;
+        return `
+          <button
+            onclick="selectCategory('${cat.id}')"
+            class="shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${
+              isActive
+                ? 'bg-brand-900 text-white shadow-sm'
+                : 'bg-slate-100/90 text-slate-700 hover:bg-slate-200/80 hover:text-slate-900'
+            }"
+          >
+            ${cat.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(categoryId) {
+      state.activeCategory = categoryId;
+      renderCategoryNav();
+
+      const catObj = CATEGORIES.find(c => c.id === categoryId) || CATEGORIES[0];
+      document.getElementById('heroBadge').textContent = catObj.badge;
+      document.getElementById('heroTitle').textContent = catObj.title;
+      document.getElementById('heroSubtitle').textContent = catObj.subtitle;
+      document.getElementById('currentCategoryTitle').textContent =
+        categoryId === 'all' ? 'All Collections' : catObj.label;
+
+      const storeSection = document.getElementById('storeShowcaseSection');
+      if (categoryId === 'store') {
+        storeSection.classList.remove('hidden');
+        renderApprovedStoresDirectory();
+      } else {
+        storeSection.classList.add('hidden');
+      }
+
+      renderProducts();
+    }
+
+    function filterByCountryQuick(countryName) {
+      document.getElementById('countryFilterSelect').value = countryName;
+      handleCountryFilter(countryName);
+      scrollToProducts();
+    }
+
+    function scrollToProducts() {
+      document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ==================== 8. FILTERING, COUNTRY, SEARCH & SORTING ====================
+    function handleCountryFilter(countryVal) {
+      state.selectedCountry = countryVal;
+      renderProducts();
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val.trim().toLowerCase();
+      document.getElementById('desktopSearch').value = val;
+      document.getElementById('mobileSearch').value = val;
+
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (state.searchQuery.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderProducts();
+    }
+
+    function clearSearch() {
+      handleSearch('');
+    }
+
+    function toggleSpecialFilter(filterKey) {
+      state.filters[filterKey] = !state.filters[filterKey];
+
+      const map = {
+        sale: 'filterSaleBtn',
+        freeShipping: 'filterShipBtn',
+        warranty: 'filterWarrantyBtn'
+      };
+      const btn = document.getElementById(map[filterKey]);
+      if (state.filters[filterKey]) {
+        btn.classList.remove('bg-white', 'text-slate-700', 'border-slate-200');
+        btn.classList.add('bg-blue-600', 'text-white', 'border-blue-600');
+      } else {
+        btn.classList.add('bg-white', 'text-slate-700', 'border-slate-200');
+        btn.classList.remove('bg-blue-600', 'text-white', 'border-blue-600');
+      }
+      renderProducts();
+    }
+
+    function handleSort(val) {
+      state.sortBy = val;
+      renderProducts();
+    }
+
+    function resetAllFilters() {
+      state.activeCategory = 'all';
+      state.selectedCountry = 'all';
+      state.searchQuery = '';
+      state.sortBy = 'featured';
+      state.filters = { sale: false, freeShipping: false, warranty: false };
+      document.getElementById('countryFilterSelect').value = 'all';
+      document.getElementById('desktopSearch').value = '';
+      document.getElementById('mobileSearch').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      document.getElementById('sortSelect').value = 'featured';
+
+      ['filterSaleBtn', 'filterShipBtn', 'filterWarrantyBtn'].forEach(id => {
+        const b = document.getElementById(id);
+        b.classList.add('bg-white', 'text-slate-700', 'border-slate-200');
+        b.classList.remove('bg-blue-600', 'text-white', 'border-blue-600');
+      });
+
+      selectCategory('all');
+    }
+
+    // ==================== 9. PRODUCT, RESTAURANT & VEHICLE/MOTOR RENDERING ====================
+    function renderProducts() {
+      let filtered = PRODUCTS.filter(item => {
+        if (state.activeCategory !== 'all' && state.activeCategory !== 'store') {
+          if (item.category !== state.activeCategory) return false;
+        }
+        if (state.selectedCountry !== 'all' && item.country !== state.selectedCountry) {
+          return false;
+        }
+        if (state.searchQuery) {
+          const curr = getCountryCurrency(item.country);
+          const hay = `${item.name} ${item.description} ${item.badge || ''} ${item.category} ${item.storeName || ''} ${item.country} ${curr.code}`.toLowerCase();
+          if (!hay.includes(state.searchQuery)) return false;
+        }
+        if (state.filters.sale && !item.oldPrice) return false;
+        if (state.filters.freeShipping && !item.freeShipping) return false;
+        if (state.filters.warranty && !item.warranty) return false;
+        return true;
+      });
+
+      if (state.sortBy === 'price-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (state.sortBy === 'price-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (state.sortBy === 'rating') {
+        filtered.sort((a, b) => b.rating - a.rating);
+      }
+
+      document.getElementById('itemCountBadge').textContent = `${filtered.length} ${filtered.length === 1 ? 'item' : 'items'}`;
+
+      const grid = document.getElementById('productGrid');
+      const empty = document.getElementById('emptyState');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map((product, index) => {
+        const isWishlisted = state.wishlist.includes(product.id);
+        const discountPct = product.oldPrice
+          ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100)
+          : null;
+        const verifiedYears = (product.id % 5) + 1;
+        const soldCount = (product.reviews % 85) + 4;
+        const sellerLabel = product.storeName || 'LUXE & TECH Flagship';
+        const curr = getCountryCurrency(product.country);
+        const priceDisplay = formatCountryPrice(product.price, product.country);
+        const oldPriceDisplay = product.oldPrice ? formatCountryPrice(product.oldPrice, product.country) : null;
+        const isRestaurant = product.category === 'restaurants';
+        const isMotor = product.category === 'vehicles-motor';
+
+        let badgeBg = 'bg-slate-900/85';
+        if (isRestaurant) badgeBg = 'bg-emerald-700/90';
+        if (isMotor) badgeBg = 'bg-amber-700/90';
+
+        return `
+          <article class="animate-card group bg-white rounded-xl border border-slate-200/80 overflow-hidden shadow-2xs hover:shadow-md transition-all duration-200 flex flex-col justify-between" style="animation-delay: ${Math.min(index * 20, 240)}ms">
+            <div>
+              <div class="relative aspect-square bg-slate-100 overflow-hidden">
+                <img
+                  src="${product.image}"
+                  alt="${product.name}"
+                  loading="lazy"
+                  onclick="openQuickView(${product.id})"
+                  class="w-full h-full object-cover cursor-pointer group-hover:scale-105 transition-transform duration-500"
+                />
+
+                <div class="absolute top-2 left-2 flex flex-col gap-1 pointer-events-none">
+                  ${product.badge ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${badgeBg} text-white shadow-2xs">${product.badge}</span>` : ''}
+                  ${discountPct ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-600 text-white shadow-2xs">-${discountPct}%</span>` : ''}
+                </div>
+
+                <button
+                  onclick="toggleWishlist(${product.id})"
+                  aria-label="Save to wishlist"
+                  class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 backdrop-blur-xs shadow-xs flex items-center justify-center transition-transform active:scale-90 ${
+                    isWishlisted ? 'text-rose-500' : 'text-slate-400 hover:text-rose-500'
+                  }"
+                >
+                  <svg class="w-4 h-4" fill="${isWishlisted ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                  </svg>
+                </button>
+
+                <button
+                  onclick="openQuickView(${product.id})"
+                  title="Quick View Details"
+                  class="absolute bottom-2 left-2 w-7 h-7 rounded-lg bg-white/95 hover:bg-white text-slate-700 shadow-xs flex items-center justify-center transition active:scale-90"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V6a2 2 0 012-2h2M4 16v2a2 2 0 002 2h2m8-16h2a2 2 0 012 2v2m0 8v2a2 2 0 01-2 2h-2"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="p-2.5 sm:p-3">
+                <div class="flex items-center justify-between gap-1 mb-1">
+                  <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 text-[10px] font-bold text-slate-700 truncate">
+                    <span>${curr.flag}</span>
+                    <span class="truncate">${product.country}</span>
+                  </span>
+                  <span class="text-[10px] font-bold text-blue-600 shrink-0">${curr.code}</span>
+                </div>
+
+                <h3
+                  onclick="openQuickView(${product.id})"
+                  class="font-medium text-slate-800 text-xs sm:text-sm leading-snug line-clamp-2 cursor-pointer hover:text-blue-600 transition-colors"
+                >
+                  ${product.name}
+                </h3>
+
+                <div class="flex items-baseline gap-1.5 mt-1.5 flex-wrap">
+                  <span class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight">${priceDisplay}</span>
+                  ${oldPriceDisplay ? `<span class="text-[11px] text-slate-400 line-through">${oldPriceDisplay}</span>` : ''}
+                </div>
+
+                <div class="flex items-center gap-1 mt-1 text-[11px] truncate">
+                  <span class="font-extrabold text-blue-600 italic shrink-0">Verified</span>
+                  <span class="text-slate-500 shrink-0">${verifiedYears} yr</span>
+                  <span class="text-slate-300">·</span>
+                  <span class="text-slate-600 font-medium truncate">${sellerLabel}</span>
+                </div>
+
+                <div class="flex items-center justify-between mt-1.5 pt-1 border-t border-slate-100">
+                  <div class="flex items-center gap-1 text-[10px] text-slate-500 truncate">
+                    <span class="inline-flex items-center gap-0.5 text-slate-600 font-medium">
+                      <svg class="w-3 h-3 text-emerald-600 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                      ${isRestaurant ? 'Fresh Dine' : isMotor ? 'Easy Order' : 'Easy Return'}
+                    </span>
+                    <span class="text-slate-300">·</span>
+                    <span>${soldCount} ${isRestaurant ? 'orders' : 'sold'}</span>
+                  </div>
+
+                  <button
+                    onclick="addToCart(${product.id})"
+                    title="Add to Bag"
+                    class="w-7 h-7 rounded-lg bg-slate-900 hover:bg-blue-600 text-white flex items-center justify-center shrink-0 transition active:scale-90"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==================== 10. SELLER PORTAL & STORE BUILDER LOGIC ====================
+    function getMyStoreApplication() {
+      return storeApplications.find(app => app.isCurrentUser);
+    }
+
+    function openSellerModal() {
+      document.getElementById('sellerModal').classList.remove('hidden');
+      refreshSellerModalUI();
+    }
+
+    function closeSellerModal() {
+      document.getElementById('sellerModal').classList.add('hidden');
+    }
+
+    function switchSellerTab(tab) {
+      const applyPanel = document.getElementById('sellerApplyPanel');
+      const builderPanel = document.getElementById('sellerBuilderPanel');
+      const tabApply = document.getElementById('sellerTabApply');
+      const tabBuilder = document.getElementById('sellerTabBuilder');
+
+      if (tab === 'apply') {
+        applyPanel.classList.remove('hidden');
+        builderPanel.classList.add('hidden');
+        tabApply.className = 'px-4 py-2 text-xs font-bold rounded-t-xl border-t border-x border-slate-200 bg-white text-blue-600 -mb-px';
+        tabBuilder.className = 'px-4 py-2 text-xs font-bold rounded-t-xl text-slate-500 hover:text-slate-800 flex items-center gap-1.5';
+      } else {
+        applyPanel.classList.add('hidden');
+        builderPanel.classList.remove('hidden');
+        tabBuilder.className = 'px-4 py-2 text-xs font-bold rounded-t-xl border-t border-x border-slate-200 bg-white text-blue-600 -mb-px flex items-center gap-1.5';
+        tabApply.className = 'px-4 py-2 text-xs font-bold rounded-t-xl text-slate-500 hover:text-slate-800';
+      }
+      refreshSellerModalUI();
+    }
+
+    function updateStudioCurrencyHint() {
+      const country = document.getElementById('newProdCountry').value;
+      const curr = getCountryCurrency(country);
+      document.getElementById('newProdPriceLabel').textContent = `Price (in ${curr.code}) *`;
+    }
+
+    function refreshSellerModalUI() {
+      const myStore = getMyStoreApplication();
+      const statusBox = document.getElementById('myStoreStatusBox');
+      const lockPill = document.getElementById('builderLockPill');
+      const lockedView = document.getElementById('builderLockedView');
+      const unlockedView = document.getElementById('builderUnlockedView');
+
+      if (!myStore) {
+        statusBox.classList.add('hidden');
+        lockPill.textContent = 'Approval Required';
+        lockPill.className = 'px-1.5 py-0.5 text-[10px] rounded-full bg-amber-100 text-amber-800';
+        lockedView.classList.remove('hidden');
+        unlockedView.classList.add('hidden');
+        return;
+      }
+
+      statusBox.classList.remove('hidden');
+
+      if (myStore.status === 'pending') {
+        statusBox.className = 'mb-5 p-4 rounded-2xl border bg-amber-50 border-amber-200 text-amber-900';
+        statusBox.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider">⏳ Status: Pending Owner Approval</span>
+            <span class="text-[11px] font-semibold">Submitted ${myStore.submittedAt}</span>
+          </div>
+          <p class="text-xs mt-1">Your store <strong>"${myStore.storeName}"</strong> (${myStore.country}) is awaiting review by the site owner.</p>
+        `;
+        lockPill.textContent = 'Pending';
+        lockPill.className = 'px-1.5 py-0.5 text-[10px] rounded-full bg-amber-100 text-amber-800';
+        lockedView.classList.remove('hidden');
+        unlockedView.classList.add('hidden');
+        document.getElementById('builderLockMessage').textContent =
+          `Your application for "${myStore.storeName}" is currently pending owner approval. Open the Approvals panel to approve it.`;
+      } else if (myStore.status === 'approved') {
+        const curr = getCountryCurrency(myStore.country);
+        statusBox.className = 'mb-5 p-4 rounded-2xl border bg-emerald-50 border-emerald-200 text-emerald-900';
+        statusBox.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider">✓ Status: Approved by Site Owner</span>
+            <button type="button" onclick="switchSellerTab('builder')" class="px-3 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-bold">Open Store Builder &rarr;</button>
+          </div>
+          <p class="text-xs mt-1">Congratulations! <strong>"${myStore.storeName}"</strong> (${myStore.country} · ${curr.code}) is verified and live.</p>
+        `;
+        lockPill.textContent = 'Unlocked ✓';
+        lockPill.className = 'px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-100 text-emerald-800';
+        lockedView.classList.add('hidden');
+        unlockedView.classList.remove('hidden');
+
+        document.getElementById('studioStoreTitle').textContent = `${myStore.storeName} (${curr.flag} ${myStore.country})`;
+        document.getElementById('studioStoreSub').textContent = `${myStore.tagline} · Currency: ${curr.code}`;
+        document.getElementById('newProdCountry').value = myStore.country;
+        updateStudioCurrencyHint();
+        renderSellerOwnProducts(myStore.storeName);
+      } else if (myStore.status === 'rejected') {
+        statusBox.className = 'mb-5 p-4 rounded-2xl border bg-rose-50 border-rose-200 text-rose-900';
+        statusBox.innerHTML = `
+          <span class="text-xs font-extrabold uppercase tracking-wider">✕ Status: Application Declined</span>
+          <p class="text-xs mt-1">Your request for <strong>"${myStore.storeName}"</strong> was declined by the site owner. You may update your details below and re-apply.</p>
+        `;
+        lockPill.textContent = 'Locked';
+        lockPill.className = 'px-1.5 py-0.5 text-[10px] rounded-full bg-rose-100 text-rose-800';
+        lockedView.classList.remove('hidden');
+        unlockedView.classList.add('hidden');
+      }
+    }
+
+    function submitStoreApplication(e) {
+      e.preventDefault();
+      const storeName = document.getElementById('appStoreName').value.trim();
+      const ownerName = document.getElementById('appOwnerName').value.trim();
+      const contact = document.getElementById('appContact').value.trim();
+      const country = document.getElementById('appCountry').value;
+      const category = document.getElementById('appCategory').value;
+      const tagline = document.getElementById('appTagline').value.trim();
+      const verificationNote = document.getElementById('appVerificationNote').value.trim();
+
+      storeApplications = storeApplications.filter(a => !a.isCurrentUser);
+
+      storeApplications.unshift({
+        id: 'store-' + Date.now(),
+        storeName,
+        ownerName,
+        contact,
+        country,
+        category,
+        tagline,
+        verificationNote,
+        status: 'pending',
+        submittedAt: 'Just now',
+        isCurrentUser: true
+      });
+
+      saveMarketplaceData();
+      updateApprovalBadges();
+      refreshSellerModalUI();
+      showToast(`Store "${storeName}" (${country}) submitted! Awaiting owner approval.`);
+    }
+
+    function publishSellerProduct(e) {
+      e.preventDefault();
+      const myStore = getMyStoreApplication();
+      if (!myStore || myStore.status !== 'approved') {
+        showToast('Store must be approved by the owner first.');
+        return;
+      }
+
+      const name = document.getElementById('newProdName').value.trim();
+      const country = document.getElementById('newProdCountry').value;
+      const category = document.getElementById('newProdCategory').value;
+      const price = parseFloat(document.getElementById('newProdPrice').value);
+      const badge = document.getElementById('newProdBadge').value.trim() ||
+        (category === 'restaurants' ? 'Upper West Dish' : category === 'vehicles-motor' ? 'Motor / Vehicle' : 'Seller Store');
+      const optionsRaw = document.getElementById('newProdOptions').value.trim();
+      const imageInput = document.getElementById('newProdImage').value.trim();
+      const description = document.getElementById('newProdDesc').value.trim();
+
+      const fallbackImages = {
+        'men-sneakers': 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80',
+        'women-sneakers': 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=800&q=80',
+        'men-clothes': 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80',
+        'women-clothes': 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80',
+        'home-appliance': 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=800&q=80',
+        'new-phones': 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=800&q=80',
+        'old-phones': 'https://images.unsplash.com/photo-1678685888221-cda773a3dcdb?auto=format&fit=crop&w=800&q=80',
+        'restaurants': 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+        'vehicles-motor': 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80'
+      };
+
+      const newProduct = {
+        id: Date.now(),
+        name,
+        category,
+        country,
+        price,
+        oldPrice: null,
+        rating: 5.0,
+        reviews: 1,
+        badge,
+        storeName: myStore.storeName,
+        freeShipping: true,
+        warranty: category.includes('phone') || category === 'home-appliance' || category === 'vehicles-motor',
+        options: optionsRaw ? optionsRaw.split(',').map(s => s.trim()).filter(Boolean) : ['Standard'],
+        image: imageInput || fallbackImages[category],
+        description
+      };
+
+      customProducts.unshift(newProduct);
+      saveMarketplaceData();
+      renderProducts();
+      renderSellerOwnProducts(myStore.storeName);
+      e.target.reset();
+      document.getElementById('newProdCountry').value = myStore.country;
+      updateStudioCurrencyHint();
+      showToast(`"${name}" published in ${formatCountryPrice(price, country)} (${country})!`);
+    }
+
+    function renderSellerOwnProducts(storeName) {
+      const list = document.getElementById('sellerOwnProductsList');
+      const items = PRODUCTS.filter(p => p.storeName === storeName);
+      if (items.length === 0) {
+        list.innerHTML = `<p class="text-xs text-slate-400 italic">No items published yet. Use the form above to add your first item.</p>`;
+        return;
+      }
+      list.innerHTML = items.map(item => `
+        <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl border border-slate-200 bg-white">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="${item.image}" alt="${item.name}" class="w-10 h-10 rounded-lg object-cover shrink-0" />
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-slate-900 truncate">${item.name}</p>
+              <p class="text-[11px] text-slate-500">${formatCountryPrice(item.price, item.country)} · ${item.country}</p>
+            </div>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold shrink-0">Live</span>
+        </div>
+      `).join('');
+    }
+
+    // ==================== 11. OWNER ADMIN APPROVAL DASHBOARD ====================
+    function openAdminModal() {
+      document.getElementById('adminModal').classList.remove('hidden');
+      if (state.adminUnlocked) {
+        document.getElementById('adminPinGate').classList.add('hidden');
+        document.getElementById('adminDashboardContent').classList.remove('hidden');
+        renderAdminApplications();
+      } else {
+        document.getElementById('adminPinGate').classList.remove('hidden');
+        document.getElementById('adminDashboardContent').classList.add('hidden');
+      }
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.add('hidden');
+    }
+
+    function unlockAdminDashboard(e) {
+      e.preventDefault();
+      const pin = document.getElementById('adminPinInput').value.trim();
+      if (pin === '1234') {
+        state.adminUnlocked = true;
+        document.getElementById('adminPinError').classList.add('hidden');
+        document.getElementById('adminPinGate').classList.add('hidden');
+        document.getElementById('adminDashboardContent').classList.remove('hidden');
+        renderAdminApplications();
+      } else {
+        document.getElementById('adminPinError').classList.remove('hidden');
+      }
+    }
+
+    function decideStoreApplication(appId, decision) {
+      const app = storeApplications.find(a => a.id === appId);
+      if (!app) return;
+      app.status = decision;
+      saveMarketplaceData();
+      updateApprovalBadges();
+      renderAdminApplications();
+      renderApprovedStoresDirectory();
+      refreshSellerModalUI();
+
+      if (decision === 'approved') {
+        showToast(`Approved "${app.storeName}"! Seller can now build their store.`);
+      } else if (decision === 'rejected') {
+        showToast(`Declined store request for "${app.storeName}".`);
+      } else {
+        showToast(`Paused "${app.storeName}".`);
+      }
+    }
+
+    function updateApprovalBadges() {
+      const pendingCount = storeApplications.filter(a => a.status === 'pending').length;
+      const badge = document.getElementById('pendingApprovalsBadge');
+      badge.textContent = pendingCount;
+      if (pendingCount > 0) {
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      const myStore = getMyStoreApplication();
+      const btnLabel = document.getElementById('sellerPortalBtnLabel');
+      const liveDot = document.getElementById('sellerLiveDot');
+      if (myStore && myStore.status === 'approved') {
+        btnLabel.textContent = 'My Store Studio';
+        liveDot.classList.remove('hidden');
+      } else if (myStore && myStore.status === 'pending') {
+        btnLabel.textContent = 'Store Pending';
+        liveDot.classList.add('hidden');
+      } else {
+        btnLabel.textContent = 'Open Store';
+        liveDot.classList.add('hidden');
+      }
+    }
+
+    function renderAdminApplications() {
+      const pending = storeApplications.filter(a => a.status === 'pending').length;
+      const approved = storeApplications.filter(a => a.status === 'approved').length;
+      const rejected = storeApplications.filter(a => a.status === 'rejected').length;
+
+      document.getElementById('statPendingCount').textContent = pending;
+      document.getElementById('statApprovedCount').textContent = approved;
+      document.getElementById('statRejectedCount').textContent = rejected;
+
+      const list = document.getElementById('adminApplicationsList');
+      list.innerHTML = storeApplications.map(app => {
+        const curr = getCountryCurrency(app.country);
+        const statusBadge =
+          app.status === 'approved'
+            ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase">Approved</span>'
+            : app.status === 'rejected'
+            ? '<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-bold uppercase">Rejected</span>'
+            : '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold uppercase">Pending Review</span>';
+
+        return `
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2.5">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h5 class="text-sm font-bold text-slate-900">${app.storeName}</h5>
+                  ${statusBadge}
+                  <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-800 text-[10px] font-bold">${curr.flag} ${app.country} (${curr.code})</span>
+                  ${app.isCurrentUser ? '<span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 text-[10px] font-bold">Your Request</span>' : ''}
+                </div>
+                <p class="text-xs text-slate-600 mt-0.5">Owner: <strong>${app.ownerName}</strong> · ${app.contact} · Dept: <span class="font-semibold">${app.category}</span></p>
+              </div>
+              <span class="text-[11px] text-slate-400">${app.submittedAt}</span>
+            </div>
+
+            <p class="text-xs text-slate-700 bg-white p-2.5 rounded-xl border border-slate-200/70">
+              <strong>Pitch:</strong> ${app.tagline}<br/>
+              <span class="text-slate-500"><strong>Verification:</strong> ${app.verificationNote}</span>
+            </p>
+
+            <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+              ${
+                app.status !== 'approved'
+                  ? `<button onclick="decideStoreApplication('${app.id}', 'approved')" class="px-3.5 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">✓ Approve Store</button>`
+                  : `<button onclick="decideStoreApplication('${app.id}', 'pending')" class="px-3 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-semibold transition">Pause / Revoke</button>`
+              }
+              ${
+                app.status !== 'rejected'
+                  ? `<button onclick="decideStoreApplication('${app.id}', 'rejected')" class="px-3.5 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition">✕ Reject</button>`
+                  : ''
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderApprovedStoresDirectory() {
+      const approvedStores = storeApplications.filter(a => a.status === 'approved');
+      document.getElementById('approvedStoresCountLabel').textContent = `${approvedStores.length} Approved Live Stores`;
+
+      const grid = document.getElementById('approvedStoresGrid');
+      grid.innerHTML = approvedStores.map(store => {
+        const curr = getCountryCurrency(store.country);
+        return `
+          <div class="p-4 rounded-2xl border border-slate-200 bg-white hover:border-blue-400 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">✓ Owner Verified</span>
+                <span class="text-[11px] font-semibold text-slate-600">${curr.flag} ${store.country} · ${curr.code}</span>
+              </div>
+              <h4 class="font-bold text-base text-slate-900 mt-2">${store.storeName}</h4>
+              <p class="text-xs text-slate-500 mt-1">${store.tagline}</p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-[11px] text-slate-500">By ${store.ownerName}</span>
+              <button onclick="filterByStoreName('${store.storeName.replace(/'/g, "\\'")}')" class="text-xs font-bold text-blue-600 hover:underline">
+                Browse Menu / Store &rarr;
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterByStoreName(storeName) {
+      selectCategory('all');
+      handleSearch(storeName);
+      scrollToProducts();
+    }
+
+    // ==================== 12. QUICK VIEW MODAL ====================
+    let selectedModalOption = null;
+
+    function openQuickView(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      selectedModalOption = product.options[0];
+      const isWishlisted = state.wishlist.includes(product.id);
+      const curr = getCountryCurrency(product.country);
+      const priceDisplay = formatCountryPrice(product.price, product.country);
+      const oldPriceDisplay = product.oldPrice ? formatCountryPrice(product.oldPrice, product.country) : null;
+
+      document.getElementById('quickViewContent').innerHTML = `
+        <div class="bg-slate-100 aspect-square md:aspect-auto md:h-full relative">
+          <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover" />
+          ${product.badge ? `<span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-brand-900 text-white">${product.badge}</span>` : ''}
+        </div>
+        <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div>
+            <div class="flex items-center gap-2 text-xs text-slate-500 font-semibold uppercase tracking-wider flex-wrap">
+              <span>${curr.flag} ${product.country} (${curr.code})</span>
+              <span>•</span>
+              <span>${product.storeName || 'LUXE & TECH Flagship'}</span>
+              <span>•</span>
+              <span class="text-amber-500">★ ${product.rating}</span>
+            </div>
+            <h3 class="text-2xl font-bold text-slate-900 mt-1.5">${product.name}</h3>
+            <div class="flex items-baseline gap-2.5 mt-3">
+              <span class="text-2xl font-extrabold text-slate-900">${priceDisplay}</span>
+              ${oldPriceDisplay ? `<span class="text-sm text-slate-400 line-through">${oldPriceDisplay}</span>` : ''}
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed mt-4">${product.description}</p>
+
+            <div class="mt-5">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Select Option / Size / Portion</label>
+              <div id="modalOptionsGroup" class="flex flex-wrap gap-2">
+                ${product.options.map((opt, idx) => `
+                  <button
+                    type="button"
+                    onclick="selectModalOption(this, '${opt}')"
+                    class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${
+                      idx === 0
+                        ? 'border-blue-600 bg-blue-50 text-blue-700'
+                        : 'border-slate-200 text-slate-700 hover:border-slate-400'
+                    }"
+                  >
+                    ${opt}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 flex items-center gap-3">
+            <button
+              onclick="addToCart(${product.id}, selectedModalOption); closeQuickView();"
+              class="flex-1 py-3.5 px-5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-lg shadow-blue-600/25 transition active:scale-95"
+            >
+              Add to Shopping Bag (${priceDisplay})
+            </button>
+            <button
+              onclick="toggleWishlist(${product.id}); openQuickView(${product.id});"
+              class="p-3.5 rounded-full border border-slate-200 hover:border-rose-300 ${isWishlisted ? 'text-rose-500 bg-rose-50' : 'text-slate-600'}"
+              title="Save to Wishlist"
+            >
+              ♥
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('quickViewModal').classList.remove('hidden');
+    }
+
+    function selectModalOption(btn, optionVal) {
+      selectedModalOption = optionVal;
+      const buttons = document.getElementById('modalOptionsGroup').querySelectorAll('button');
+      buttons.forEach(b => {
+        b.classList.remove('border-blue-600', 'bg-blue-50', 'text-blue-700');
+        b.classList.add('border-slate-200', 'text-slate-700');
+      });
+      btn.classList.add('border-blue-600', 'bg-blue-50', 'text-blue-700');
+      btn.classList.remove('border-slate-200', 'text-slate-700');
+    }
+
+    function closeQuickView() {
+      document.getElementById('quickViewModal').classList.add('hidden');
+    }
+
+    // ==================== 13. SHOPPING CART LOGIC (Grouped by Country Currency) ====================
+    function addToCart(productId, chosenOption = null) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const option = chosenOption || product.options[0];
+      const existing = state.cart.find(item => item.id === productId && item.option === option);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          country: product.country,
+          image: product.image,
+          option,
+          qty: 1
+        });
+      }
+
+      updateCartUI();
+      showToast(`Added "${product.name}" (${formatCountryPrice(product.price, product.country)})`);
+    }
+
+    function updateCartQty(index, delta) {
+      if (!state.cart[index]) return;
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function removeFromCart(index) {
+      state.cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function applyPromoCode() {
+      const code = document.getElementById('promoInput').value.trim().toUpperCase();
+      const feedback = document.getElementById('promoFeedback');
+      feedback.classList.remove('hidden');
+
+      if (code === 'LUXE20') {
+        state.promoApplied = true;
+        feedback.textContent = '✓ LUXE20 applied! 20% off each currency subtotal.';
+        feedback.className = 'text-xs font-semibold text-emerald-600';
+      } else {
+        state.promoApplied = false;
+        feedback.textContent = 'Invalid code. Try LUXE20 for 20% off.';
+        feedback.className = 'text-xs font-semibold text-rose-500';
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartBadge').textContent = totalItems;
+      document.getElementById('cartSubtext').textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'items'} selected`;
+
+      const container = document.getElementById('cartItemsContainer');
+      const footer = document.getElementById('cartFooter');
+
+      if (state.cart.length === 0) {
+        footer.classList.add('hidden');
+        container.innerHTML = `
+          <div class="text-center py-16">
+            <div class="w-16 h-16 mx-auto rounded-full bg-slate-100 flex items-center justify-center text-2xl mb-3">🛍️</div>
+            <h4 class="font-bold text-slate-900">Your bag is empty</h4>
+            <p class="text-xs text-slate-500 mt-1 max-w-xs mx-auto">Explore products, Upper West restaurant meals, and vehicles/motor in Ghana Cedis (GHS) and other country currencies.</p>
+            <button onclick="toggleCartDrawer(false)" class="mt-5 px-5 py-2.5 rounded-full bg-slate-900 text-white text-xs font-semibold hover:bg-blue-600 transition">
+              Start Exploring
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      container.innerHTML = state.cart.map((item, idx) => {
+        const curr = getCountryCurrency(item.country);
+        return `
+          <div class="flex gap-3.5 bg-slate-50/80 p-3 rounded-2xl border border-slate-200/60">
+            <img src="${item.image}" alt="${item.name}" class="w-20 h-20 rounded-xl object-cover shrink-0 bg-white" />
+            <div class="flex-1 min-w-0">
+              <div class="flex justify-between items-start gap-2">
+                <h5 class="text-xs font-bold text-slate-900 line-clamp-2">${item.name}</h5>
+                <button onclick="removeFromCart(${idx})" class="text-slate-400 hover:text-rose-500 text-xs">✕</button>
+              </div>
+              <div class="flex items-center gap-1.5 mt-1 flex-wrap">
+                <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] font-semibold text-slate-600">${item.option}</span>
+                <span class="text-[10px] font-semibold text-slate-500">${curr.flag} ${item.country}</span>
+              </div>
+              <div class="flex items-center justify-between mt-2.5">
+                <div class="inline-flex items-center border border-slate-200 rounded-full bg-white">
+                  <button onclick="updateCartQty(${idx}, -1)" class="w-6 h-6 text-xs font-bold text-slate-600 hover:text-slate-900">−</button>
+                  <span class="px-2 text-xs font-bold text-slate-900">${item.qty}</span>
+                  <button onclick="updateCartQty(${idx}, 1)" class="w-6 h-6 text-xs font-bold text-slate-600 hover:text-slate-900">+</button>
+                </div>
+                <span class="text-sm font-extrabold text-slate-900">${formatCountryPrice(item.price * item.qty, item.country)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const totalsByCountry = {};
+      state.cart.forEach(item => {
+        if (!totalsByCountry[item.country]) totalsByCountry[item.country] = 0;
+        totalsByCountry[item.country] += item.price * item.qty;
+      });
+
+      const discountMult = state.promoApplied ? 0.8 : 1;
+      document.getElementById('cartTotalsByCurrency').innerHTML = Object.entries(totalsByCountry)
+        .map(([country, sub]) => {
+          const curr = getCountryCurrency(country);
+          const finalAmt = sub * discountMult;
+          return `
+            <div class="flex justify-between items-center py-1 border-b border-slate-200/70 last:border-none">
+              <span class="text-xs font-semibold text-slate-600">${curr.flag} ${country} (${curr.code})</span>
+              <span class="text-sm font-extrabold text-slate-900">${formatCountryPrice(finalAmt, country)}</span>
+            </div>
+          `;
+        }).join('');
+    }
+
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cartDrawer');
+      if (open) {
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function handleCheckout() {
+      state.cart = [];
+      state.promoApplied = false;
+      updateCartUI();
+      toggleCartDrawer(false);
+      showToast('Order confirmed in each item’s local country currency!');
+    }
+
+    // ==================== 14. WISHLIST LOGIC ====================
+    function toggleWishlist(productId) {
+      const idx = state.wishlist.indexOf(productId);
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (idx > -1) {
+        state.wishlist.splice(idx, 1);
+        showToast('Removed from Wishlist');
+      } else {
+        state.wishlist.push(productId);
+        if (product) showToast(`Saved "${product.name}" to Wishlist`);
+      }
+      updateWishlistBadge();
+      renderProducts();
+      renderWishlistDrawer();
+    }
+
+    function updateWishlistBadge() {
+      const badge = document.getElementById('wishlistBadge');
+      badge.textContent = state.wishlist.length;
+      if (state.wishlist.length > 0) {
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function toggleWishlistDrawer(open) {
+      const drawer = document.getElementById('wishlistDrawer');
+      if (open) {
+        renderWishlistDrawer();
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function renderWishlistDrawer() {
+      const container = document.getElementById('wishlistItemsContainer');
+      const items = PRODUCTS.filter(p => state.wishlist.includes(p.id));
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16">
+            <div class="w-16 h-16 mx-auto rounded-full bg-rose-50 text-rose-500 flex items-center justify-center text-2xl mb-3">♥</div>
+            <h4 class="font-bold text-slate-900">No saved items yet</h4>
+            <p class="text-xs text-slate-500 mt-1">Tap the heart icon on any product, meal, or vehicle/motor item to save it here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = items.map(item => `
+        <div class="flex gap-3.5 bg-slate-50 p-3 rounded-2xl border border-slate-200/60">
+          <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+          <div class="flex-1 min-w-0">
+            <h5 class="text-xs font-bold text-slate-900 truncate">${item.name}</h5>
+            <p class="text-[11px] text-slate-500">${item.country}</p>
+            <p class="text-sm font-extrabold text-blue-600 mt-0.5">${formatCountryPrice(item.price, item.country)}</p>
+            <div class="flex items-center gap-2 mt-2">
+              <button onclick="addToCart(${item.id}); toggleWishlistDrawer(false); toggleCartDrawer(true);" class="px-3 py-1 rounded-full bg-slate-900 text-white text-[11px] font-semibold hover:bg-blue-600 transition">
+                Move to Bag
+              </button>
+              <button onclick="toggleWishlist(${item.id})" class="text-[11px] text-slate-400 hover:text-rose-500 font-medium">
+                Remove
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== 15. TOAST FEEDBACK ====================
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2800);
+    }
+  </script>
+</body>
+</html>
