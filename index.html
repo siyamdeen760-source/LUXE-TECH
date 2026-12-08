@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LUXE &amp; TECH — Upper West Region &amp; Global Storefront, Restaurants, Vehicles &amp; Marketplace</title>
+  <title>LUXE &amp; TECH — Upper West Region &amp; Global Storefront (GHS &amp; USD)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -67,7 +67,7 @@
   <div class="bg-brand-900 text-white text-xs py-2 px-4 text-center tracking-wide flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
     <span class="inline-flex items-center gap-1.5 font-medium text-amber-400">
       <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-      STRESS-FREE SHOPPING IN UPPER WEST REGION · GHANA CEDIS (GHS ₵) &amp; LOCAL CURRENCIES
+      STRESS-FREE SHOPPING IN GHANA CEDIS (GHS ₵) &amp; US DOLLARS (USD $)
     </span>
     <span class="hidden sm:inline text-slate-500">|</span>
     <span class="hidden sm:inline text-slate-300">Wa, Jirapa, Lawra, Nandom, Tumu &amp; Global Delivery</span>
@@ -87,7 +87,7 @@
           </div>
           <div>
             <span class="font-extrabold tracking-tight text-lg text-slate-900 block leading-none">LUXE<span class="text-blue-600">&amp;</span>TECH</span>
-            <span class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold">Upper West &amp; Global</span>
+            <span class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold">GHS ₵ &amp; USD $</span>
           </div>
         </button>
 
@@ -100,7 +100,7 @@
             <input
               id="desktopSearch"
               type="text"
-              placeholder="Search Wa restaurants, Upland Hotel, Sem-B, sneakers, phones, motorbikes, Ghana..."
+              placeholder="Search iPhone, Galaxy, Pixel, Wa restaurants, sneakers, motorbikes..."
               oninput="handleSearch(this.value)"
               class="w-full pl-10 pr-16 py-2 bg-slate-100/90 border border-transparent focus:bg-white focus:border-blue-500 rounded-full text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-blue-500/10 transition-all"
             />
@@ -168,7 +168,7 @@
           <input
             id="mobileSearch"
             type="text"
-            placeholder="Search Wa restaurants, sneakers, phones, motorbikes, Ghana..."
+            placeholder="Search iPhone, Galaxy, Pixel, Wa restaurants, motorbikes..."
             oninput="handleSearch(this.value)"
             class="w-full pl-10 pr-4 py-2 bg-slate-100 rounded-full text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
@@ -194,17 +194,20 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         <div class="lg:col-span-7 space-y-3.5">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold tracking-wider uppercase text-amber-300">
-            <span id="heroBadge">UPPER WEST REGION &amp; GLOBAL MARKETPLACE</span>
+            <span id="heroBadge">GHANA CEDIS (GHS ₵) &amp; US DOLLARS (USD $)</span>
           </div>
           <h1 id="heroTitle" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight">
-            Stress-Free Shopping for Upper West &amp; Beyond.
+            Stress-Free Shopping in Ghana Cedis &amp; US Dollars.
           </h1>
           <p id="heroSubtitle" class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
-            Shop sneakers, clothing, home appliances, phones, Upper West restaurants (Wa, Jirapa, Lawra, Tumu, Nandom), and vehicles/motor with ease—every item shows its country name and prices directly in that country’s currency, including Ghana Cedis (GHS).
+            Shop sneakers, clothing, home appliances, phones with multi-angle photos &amp; full specs, Upper West restaurants (Wa, Jirapa, Lawra, Tumu, Nandom), and vehicles/motor—priced exclusively in Ghana Cedis (GHS ₵) and US Dollars (USD $).
           </p>
           <div class="pt-1 flex flex-wrap items-center gap-2.5">
             <button onclick="scrollToProducts()" class="px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-600/30 transition-all active:scale-95">
               Shop Now
+            </button>
+            <button onclick="selectCategory('new-phones')" class="px-4 py-2.5 rounded-full bg-indigo-500/25 hover:bg-indigo-500/35 border border-indigo-400/40 text-indigo-100 font-semibold text-sm transition-all">
+              Phones &amp; Specs 🤳
             </button>
             <button onclick="selectCategory('restaurants')" class="px-4 py-2.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-semibold text-sm transition-all">
               Upper West Restaurants 🍽️
@@ -213,46 +216,49 @@
               Vehicles / Motor 🏍️🚗
             </button>
             <button onclick="filterByCountryQuick('Ghana')" class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white font-medium text-sm transition-all">
-              🇬🇭 Ghana (GHS)
+              🇬🇭 GHS (₵)
+            </button>
+            <button onclick="filterByCountryQuick('United States')" class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white font-medium text-sm transition-all">
+              🇺🇸 USD ($)
             </button>
           </div>
         </div>
 
         <!-- Quick Category Spotlight Cards on Desktop -->
         <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+          <div onclick="selectCategory('new-phones')" class="cursor-pointer group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all">
+            <span class="text-xs text-blue-300 font-semibold uppercase tracking-wider">New Flagships 🤳</span>
+            <h3 class="font-bold text-white mt-1 group-hover:text-blue-300 transition-colors">New Phones + 3 Photos &rarr;</h3>
+            <p class="text-xs text-slate-300 mt-1">Models, full specs &amp; multi-angle gallery</p>
+          </div>
+          <div onclick="selectCategory('old-phones')" class="cursor-pointer group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all">
+            <span class="text-xs text-sky-300 font-semibold uppercase tracking-wider">Certified Used 📱</span>
+            <h3 class="font-bold text-white mt-1 group-hover:text-sky-300 transition-colors">Used Phones + Specs &rarr;</h3>
+            <p class="text-xs text-slate-300 mt-1">Battery health, model codes &amp; 3 photos</p>
+          </div>
           <div onclick="selectCategory('restaurants')" class="cursor-pointer group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all">
             <span class="text-xs text-emerald-300 font-semibold uppercase tracking-wider">Upper West Dining 🍽️</span>
             <h3 class="font-bold text-white mt-1 group-hover:text-emerald-300 transition-colors">Wa &amp; UWR Restaurants &rarr;</h3>
-            <p class="text-xs text-slate-300 mt-1">Upland Hotel, Sem-B, Dellagio, Royal Cosy &amp; more</p>
+            <p class="text-xs text-slate-300 mt-1">Upland Hotel, Sem-B, Dellagio, Royal Cosy</p>
           </div>
           <div onclick="selectCategory('vehicles-motor')" class="cursor-pointer group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all">
             <span class="text-xs text-amber-300 font-semibold uppercase tracking-wider">Transport 🏍️🚗</span>
             <h3 class="font-bold text-white mt-1 group-hover:text-amber-300 transition-colors">Vehicles / Motor &rarr;</h3>
-            <p class="text-xs text-slate-300 mt-1">Motorbikes, tricycles &amp; cars in GHS</p>
-          </div>
-          <div onclick="selectCategory('new-phones')" class="cursor-pointer group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all">
-            <span class="text-xs text-blue-300 font-semibold uppercase tracking-wider">Flagships 🤳</span>
-            <h3 class="font-bold text-white mt-1 group-hover:text-blue-300 transition-colors">New &amp; Used Phones &rarr;</h3>
-            <p class="text-xs text-slate-300 mt-1">Factory sealed &amp; certified used</p>
-          </div>
-          <div onclick="selectCategory('store')" class="cursor-pointer group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all">
-            <span class="text-xs text-purple-300 font-semibold uppercase tracking-wider">Marketplace 🏬</span>
-            <h3 class="font-bold text-white mt-1 group-hover:text-purple-300 transition-colors">Partner Stores &rarr;</h3>
-            <p class="text-xs text-slate-300 mt-1">Owner-approved vendor shops</p>
+            <p class="text-xs text-slate-300 mt-1">Motorbikes, tricycles &amp; cars in GHS &amp; USD</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Store Experience Banner (Shown prominently when 'Store 🏬' is active, plus Approved Partner Stores & Upper West Restaurants) -->
+  <!-- Store Experience Banner (Shown prominently when 'Store 🏬' is active) -->
   <section id="storeShowcaseSection" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
     <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-8">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-6">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Upper West Hubs, Restaurants &amp; Approved Seller Stores 🏬</span>
           <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Accessible Hubs &amp; Verified Merchant Stores</h2>
-          <p class="text-sm text-slate-500 mt-1">Designed so residents across Wa, Jirapa, Lawra, Nandom, Tumu, and global buyers can shop effortlessly, with every store approved by the site owner.</p>
+          <p class="text-sm text-slate-500 mt-1">Shop across Wa, Jirapa, Lawra, Nandom, Tumu, and global USD listings with owner-approved stores.</p>
         </div>
         <div class="flex flex-wrap gap-2.5">
           <button onclick="openSellerModal()" class="px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-semibold hover:bg-blue-600 transition">
@@ -265,7 +271,7 @@
         </div>
       </div>
 
-      <!-- Upper West & Regional Hubs -->
+      <!-- Upper West & Dual-Currency Hubs -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/60">
           <div class="flex items-center justify-between">
@@ -281,15 +287,15 @@
             <span class="text-xs text-slate-500">Jirapa · Lawra · Nandom · Tumu</span>
           </div>
           <h3 class="font-bold text-base text-slate-900 mt-1.5">Upper West District Express Network</h3>
-          <p class="text-xs text-slate-500 mt-1">Direct ordering from Royal Cosy Hills (Jirapa Safari) and district vendors with zero stress.</p>
+          <p class="text-xs text-slate-500 mt-1">Direct ordering from Royal Cosy Hills (Jirapa Safari) and district vendors in Ghana Cedis (GHS).</p>
         </div>
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/60">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-blue-600 uppercase">United Arab Emirates · AED</span>
-            <span class="text-xs text-slate-500">Dubai &amp; Global</span>
+            <span class="text-xs font-bold text-blue-600 uppercase">United States · USD ($)</span>
+            <span class="text-xs text-slate-500">Global USD Desk</span>
           </div>
-          <h3 class="font-bold text-base text-slate-900 mt-1.5">International Sourcing &amp; Flagship Desk</h3>
-          <p class="text-xs text-slate-500 mt-1">Direct international items priced in their own country currencies alongside Ghanaian GHS listings.</p>
+          <h3 class="font-bold text-base text-slate-900 mt-1.5">US Dollar Storefront &amp; Sourcing</h3>
+          <p class="text-xs text-slate-500 mt-1">Direct US Dollar (USD $) listings alongside Ghana Cedi (GHS ₵) items with zero extra currency clutter.</p>
         </div>
       </div>
 
@@ -309,33 +315,26 @@
   <!-- Main Catalog Section -->
   <main id="catalogSection" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8">
 
-    <!-- Filter, Country Filter & Sort Toolbar -->
+    <!-- Filter, Currency Filter & Sort Toolbar -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200/80">
       <div>
         <div class="flex items-center gap-2">
           <h2 id="currentCategoryTitle" class="text-xl sm:text-2xl font-bold text-slate-900">All Collections</h2>
-          <span id="itemCountBadge" class="px-2.5 py-0.5 text-xs font-semibold bg-slate-200/80 text-slate-700 rounded-full">42 items</span>
+          <span id="itemCountBadge" class="px-2.5 py-0.5 text-xs font-semibold bg-slate-200/80 text-slate-700 rounded-full">0 items</span>
         </div>
-        <p id="activeFilterSummary" class="text-xs text-slate-500 mt-0.5">Every product, Upper West restaurant dish &amp; vehicle/motor item shows its country name and local currency price (including GHS ₵)</p>
+        <p id="activeFilterSummary" class="text-xs text-slate-500 mt-0.5">Tap any phone card to inspect all 2–3 photos, model numbers, full specifications, and description in GHS (₵) or USD ($)</p>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <!-- Country Filter Dropdown (Ghana GHS first) -->
+        <!-- Currency / Country Filter Dropdown (GHS & USD Only) -->
         <select
           id="countryFilterSelect"
           onchange="handleCountryFilter(this.value)"
           class="px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-800 focus:outline-none focus:border-blue-500 cursor-pointer"
         >
-          <option value="all">All Countries &amp; Currencies</option>
-          <option value="Ghana">🇬🇭 Ghana (GHS ₵)</option>
-          <option value="United Arab Emirates">🇦🇪 United Arab Emirates (AED)</option>
-          <option value="United States">🇺🇸 United States (USD)</option>
-          <option value="United Kingdom">🇬🇧 United Kingdom (GBP)</option>
-          <option value="Japan">🇯🇵 Japan (JPY)</option>
-          <option value="India">🇮🇳 India (INR)</option>
-          <option value="France">🇫🇷 France (EUR)</option>
-          <option value="Saudi Arabia">🇸🇦 Saudi Arabia (SAR)</option>
-          <option value="Canada">🇨🇦 Canada (CAD)</option>
+          <option value="all">All Currencies (GHS ₵ &amp; USD $)</option>
+          <option value="Ghana">🇬🇭 Ghana — GHS (₵)</option>
+          <option value="United States">🇺🇸 United States — USD ($)</option>
         </select>
 
         <!-- Quick Filter Pills -->
@@ -372,7 +371,7 @@
     <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-slate-200/80 mt-6">
       <div class="w-16 h-16 mx-auto rounded-full bg-slate-100 flex items-center justify-center text-2xl mb-4">🔍</div>
       <h3 class="text-lg font-bold text-slate-900">No matching items found</h3>
-      <p class="text-sm text-slate-500 max-w-md mx-auto mt-1">Try adjusting your search keywords, switching departments or countries, or clearing active filters.</p>
+      <p class="text-sm text-slate-500 max-w-md mx-auto mt-1">Try adjusting your search keywords, switching departments or currencies (GHS / USD), or clearing active filters.</p>
       <button onclick="resetAllFilters()" class="mt-5 px-5 py-2.5 rounded-full bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition">
         Reset All Filters
       </button>
@@ -384,24 +383,24 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <div class="flex items-start gap-3.5">
-          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0 font-bold">₵</div>
+          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0 font-bold">₵/$</div>
           <div>
-            <h4 class="font-bold text-sm text-slate-900">Ghana Cedis (GHS) &amp; Country Currencies</h4>
-            <p class="text-xs text-slate-500 mt-1">Every item states its country and displays prices in that country’s currency, with full support for Ghana Cedis (GHS).</p>
+            <h4 class="font-bold text-sm text-slate-900">Ghana Cedis (GHS) &amp; US Dollars (USD)</h4>
+            <p class="text-xs text-slate-500 mt-1">Every listing is priced cleanly in Ghana Cedis (GH₵) or US Dollars ($).</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 font-bold">🤳</div>
+          <div>
+            <h4 class="font-bold text-sm text-slate-900">Verified Phones, Specs &amp; Multi-Photos</h4>
+            <p class="text-xs text-slate-500 mt-1">Inspect 2–3 angles, exact model numbers, storage, camera &amp; battery specs before buying.</p>
           </div>
         </div>
         <div class="flex items-start gap-3.5">
           <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 font-bold">🍽️</div>
           <div>
             <h4 class="font-bold text-sm text-slate-900">Upper West Region Restaurants</h4>
-            <p class="text-xs text-slate-500 mt-1">Order directly from popular spots in Wa, Jirapa, Lawra, Nandom &amp; Tumu in Ghana Cedis (GHS).</p>
-          </div>
-        </div>
-        <div class="flex items-start gap-3.5">
-          <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 font-bold">🏍️</div>
-          <div>
-            <h4 class="font-bold text-sm text-slate-900">Vehicles / Motor &amp; Mobility</h4>
-            <p class="text-xs text-slate-500 mt-1">Browse commuter motorbikes, cargo tricycles, and reliable cars suited for Upper West &amp; regional roads.</p>
+            <p class="text-xs text-slate-500 mt-1">Order directly from popular spots in Wa, Jirapa, Lawra, Nandom &amp; Tumu in GHS.</p>
           </div>
         </div>
         <div class="flex items-start gap-3.5">
@@ -423,7 +422,7 @@
           <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center font-serif font-bold text-base">L</div>
           <span class="font-extrabold text-base tracking-tight">LUXE&amp;TECH</span>
         </div>
-        <p class="leading-relaxed text-slate-400">Easy, stress-free online shopping built for the Upper West Region of Ghana (Wa, Jirapa, Lawra, Nandom, Tumu) and international shoppers—featuring fashion, appliances, phones, restaurants, vehicles/motor, and owner-approved stores in Ghana Cedis (GHS) &amp; country currencies.</p>
+        <p class="leading-relaxed text-slate-400">Easy, stress-free online shopping built for the Upper West Region of Ghana (Wa, Jirapa, Lawra, Nandom, Tumu) and global shoppers—priced exclusively in Ghana Cedis (GHS ₵) and US Dollars (USD $).</p>
       </div>
       <div>
         <h5 class="text-white font-bold uppercase tracking-wider mb-3">Fashion &amp; Footwear</h5>
@@ -447,7 +446,7 @@
       </div>
       <div>
         <h5 class="text-white font-bold uppercase tracking-wider mb-3">Merchant &amp; Owner Portal</h5>
-        <p class="text-slate-400 mb-3">Want to open a store or restaurant in Upper West (GHS) or another country? Apply for owner approval.</p>
+        <p class="text-slate-400 mb-3">Want to open a store or restaurant in GHS (₵) or USD ($)? Apply for owner approval.</p>
         <div class="flex flex-wrap gap-2">
           <button onclick="openSellerModal()" class="px-3.5 py-2 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-500 transition">
             Open Your Store
@@ -459,7 +458,7 @@
       </div>
     </div>
     <div class="border-t border-slate-800 py-5 text-center text-slate-500">
-      &copy; 2026 LUXE &amp; TECH — Upper West Region &amp; Global Storefront. All rights reserved.
+      &copy; 2026 LUXE &amp; TECH — Ghana Cedis (GHS) &amp; US Dollars (USD) Storefront. All rights reserved.
     </div>
   </footer>
 
@@ -506,17 +505,10 @@
               <input id="appContact" type="text" required placeholder="+233 ... / merchant@domain.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-600" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Country (Sets Currency) *</label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Currency &amp; Market *</label>
               <select id="appCountry" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-blue-600">
-                <option value="Ghana">Ghana (GHS ₵)</option>
-                <option value="United Arab Emirates">United Arab Emirates (AED)</option>
-                <option value="United States">United States (USD)</option>
-                <option value="United Kingdom">United Kingdom (GBP)</option>
-                <option value="Japan">Japan (JPY)</option>
-                <option value="India">India (INR)</option>
-                <option value="France">France (EUR)</option>
-                <option value="Saudi Arabia">Saudi Arabia (SAR)</option>
-                <option value="Canada">Canada (CAD)</option>
+                <option value="Ghana">Ghana — GHS (₵)</option>
+                <option value="United States">United States — USD ($)</option>
               </select>
             </div>
             <div>
@@ -547,7 +539,7 @@
 
           <div class="bg-amber-50 border border-amber-200/80 rounded-xl p-3 text-xs text-amber-900 flex items-start gap-2.5">
             <span class="text-base leading-none">🛡️</span>
-            <span><strong>Owner Gatekeeping Policy:</strong> Your store application goes to the website owner for approval. Once approved in the <em>Approvals</em> panel, your Store Builder unlocks and prices automatically follow your chosen country’s currency (such as <strong>GHS ₵</strong> for Ghana).</span>
+            <span><strong>Owner Gatekeeping Policy:</strong> Your store application goes to the website owner for approval. Once approved in the <em>Approvals</em> panel, your Store Builder unlocks and prices in <strong>GHS (₵)</strong> or <strong>USD ($)</strong>.</span>
           </div>
 
           <div class="flex items-center justify-end gap-2 pt-2">
@@ -588,36 +580,29 @@
           </div>
 
           <form onsubmit="publishSellerProduct(event)" class="space-y-3.5 border border-slate-200 rounded-2xl p-4 bg-slate-50/70">
-            <h5 class="text-sm font-bold text-slate-900">+ Publish New Item, Meal or Vehicle/Motor</h5>
+            <h5 class="text-sm font-bold text-slate-900">+ Publish New Item, Phone, Meal or Vehicle/Motor</h5>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Item / Meal / Motor Title *</label>
-                <input id="newProdName" type="text" required placeholder="e.g., Haojue 125cc Motor or Tuo Zaafi Bowl" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-blue-600" />
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Item / Phone / Meal Title *</label>
+                <input id="newProdName" type="text" required placeholder="e.g., iPhone 15 Pro Max or Haojue 125cc" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-blue-600" />
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Country (Sets Currency) *</label>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Currency (GHS / USD) *</label>
                 <select id="newProdCountry" onchange="updateStudioCurrencyHint()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-blue-600">
-                  <option value="Ghana">Ghana (GHS ₵)</option>
-                  <option value="United Arab Emirates">United Arab Emirates (AED)</option>
-                  <option value="United States">United States (USD)</option>
-                  <option value="United Kingdom">United Kingdom (GBP)</option>
-                  <option value="Japan">Japan (JPY)</option>
-                  <option value="India">India (INR)</option>
-                  <option value="France">France (EUR)</option>
-                  <option value="Saudi Arabia">Saudi Arabia (SAR)</option>
-                  <option value="Canada">Canada (CAD)</option>
+                  <option value="Ghana">Ghana — GHS (₵)</option>
+                  <option value="United States">United States — USD ($)</option>
                 </select>
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-700 mb-1">Category *</label>
                 <select id="newProdCategory" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-blue-600">
+                  <option value="new-phones">New phones 🤳</option>
+                  <option value="old-phones">Old and used phones</option>
                   <option value="men-sneakers">Men sneakers</option>
                   <option value="women-sneakers">Women sneakers</option>
                   <option value="men-clothes">Men clothes 👔👕</option>
                   <option value="women-clothes">Women clothes 👗👘🥻🩲</option>
                   <option value="home-appliance">Home appliance 📺</option>
-                  <option value="new-phones">New phones 🤳</option>
-                  <option value="old-phones">Old and used phones</option>
                   <option value="restaurants">Restaurants 🍽️</option>
                   <option value="vehicles-motor">Vehicles / Motor 🏍️🚗</option>
                 </select>
@@ -627,30 +612,36 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label id="newProdPriceLabel" class="block text-[11px] font-bold text-slate-700 mb-1">Price (in GHS) *</label>
-                <input id="newProdPrice" type="number" min="1" step="0.01" required placeholder="450" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-blue-600" />
+                <input id="newProdPrice" type="number" min="0.01" step="0.01" required placeholder="450" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-blue-600" />
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Town / Condition / Tag</label>
-                <input id="newProdBadge" type="text" placeholder="e.g., Wa · Fresh Dish or Brand New" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-blue-600" />
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Model Number / Tag</label>
+                <input id="newProdModel" type="text" placeholder="e.g., Model A3106 / SM-S938B" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-blue-600" />
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Variants / Portions (comma sep.)</label>
-                <input id="newProdOptions" type="text" placeholder="125cc, 150cc or Regular, Large" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-blue-600" />
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Variants / Storage (comma sep.)</label>
+                <input id="newProdOptions" type="text" placeholder="256GB, 512GB or Regular, Large" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-blue-600" />
               </div>
             </div>
 
-            <div>
-              <label class="block text-[11px] font-bold text-slate-700 mb-1">Image URL (optional)</label>
-              <input id="newProdImage" type="url" placeholder="https://images.unsplash.com/..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-blue-600" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Photo URLs (2–3 comma-separated links)</label>
+                <input id="newProdImage" type="text" placeholder="https://img1..., https://img2..., https://img3..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-blue-600" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Key Specifications (comma sep.)</label>
+                <input id="newProdSpecs" type="text" placeholder="Display: 6.7 OLED, RAM: 8GB, Battery: 5000mAh" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-blue-600" />
+              </div>
             </div>
 
             <div>
               <label class="block text-[11px] font-bold text-slate-700 mb-1">Short Description *</label>
-              <input id="newProdDesc" type="text" required placeholder="Describe specs, meal details, or town availability in Upper West..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-blue-600" />
+              <input id="newProdDesc" type="text" required placeholder="Describe specs, condition, battery health, or town availability..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-blue-600" />
             </div>
 
             <button type="submit" class="w-full py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition">
-              Publish Item Live in Country Currency
+              Publish Item Live in GHS / USD
             </button>
           </form>
 
@@ -711,13 +702,13 @@
     </div>
   </div>
 
-  <!-- ================= QUICK VIEW PRODUCT / RESTAURANT / VEHICLE MODAL ================= -->
-  <div id="quickViewModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs p-4 flex items-center justify-center">
-    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-100 relative animate-card">
+  <!-- ================= QUICK VIEW PRODUCT / PHONE GALLERY & SPECS MODAL ================= -->
+  <div id="quickViewModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs p-3 sm:p-4 flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-slate-100 relative animate-card">
       <button onclick="closeQuickView()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center font-bold transition">
         ✕
       </button>
-      <div id="quickViewContent" class="grid grid-cols-1 md:grid-cols-2"></div>
+      <div id="quickViewContent" class="grid grid-cols-1 md:grid-cols-2 max-h-[90vh] overflow-y-auto"></div>
     </div>
   </div>
 
@@ -736,7 +727,7 @@
 
         <div class="px-6 py-3 bg-blue-50/70 border-b border-blue-100">
           <div class="flex justify-between text-xs font-medium text-blue-900 mb-1.5">
-            <span id="shippingPromoText">Priced cleanly in each item’s country currency</span>
+            <span id="shippingPromoText">Priced cleanly in GHS (₵) &amp; USD ($)</span>
             <span id="shippingPercentText">100%</span>
           </div>
           <div class="w-full h-1.5 bg-blue-200/70 rounded-full overflow-hidden">
@@ -771,7 +762,7 @@
         <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
           <div>
             <h3 class="text-lg font-bold text-slate-900">Saved Wishlist</h3>
-            <p class="text-xs text-slate-500">Items you hearted across departments, dining &amp; motor</p>
+            <p class="text-xs text-slate-500">Items you hearted across phones, fashion, dining &amp; motor</p>
           </div>
           <button onclick="toggleWishlistDrawer(false)" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">✕</button>
         </div>
@@ -789,21 +780,19 @@
   </div>
 
   <script>
-    // ==================== 1. COUNTRY CURRENCY MAPPING (Ghana Cedis GHS included) ====================
+    // ==================== 1. CURRENCY CONFIGURATION (GHS & USD ONLY) ====================
     const COUNTRY_CURRENCIES = {
       'Ghana': { code: 'GHS', symbol: 'GH₵ ', flag: '🇬🇭', decimals: 2 },
-      'United Arab Emirates': { code: 'AED', symbol: 'AED ', flag: '🇦🇪', decimals: 2 },
-      'United States': { code: 'USD', symbol: '$', flag: '🇺🇸', decimals: 2 },
-      'United Kingdom': { code: 'GBP', symbol: '£', flag: '🇬🇧', decimals: 2 },
-      'Japan': { code: 'JPY', symbol: '¥', flag: '🇯🇵', decimals: 0 },
-      'India': { code: 'INR', symbol: '₹', flag: '🇮🇳', decimals: 0 },
-      'France': { code: 'EUR', symbol: '€', flag: '🇫🇷', decimals: 2 },
-      'Saudi Arabia': { code: 'SAR', symbol: 'SAR ', flag: '🇸🇦', decimals: 2 },
-      'Canada': { code: 'CAD', symbol: 'CA$', flag: '🇨🇦', decimals: 2 }
+      'United States': { code: 'USD', symbol: '$', flag: '🇺🇸', decimals: 2 }
     };
 
+    function normalizeAllowedCountry(country) {
+      return country === 'United States' ? 'United States' : 'Ghana';
+    }
+
     function getCountryCurrency(country) {
-      return COUNTRY_CURRENCIES[country] || { code: 'GHS', symbol: 'GH₵ ', flag: '🇬🇭', decimals: 2 };
+      const normalized = normalizeAllowedCountry(country);
+      return COUNTRY_CURRENCIES[normalized];
     }
 
     function formatCountryPrice(amount, country) {
@@ -816,90 +805,90 @@
       return `${curr.symbol}${formatted}`;
     }
 
-    // ==================== 2. CATEGORIES (All 9 Requested + Restaurants 🍽️ + Vehicles / Motor 🏍️🚗) ====================
+    // ==================== 2. CATEGORIES ====================
     const CATEGORIES = [
       {
         id: 'all',
         label: 'All',
-        badge: 'UPPER WEST REGION & GLOBAL MARKETPLACE',
-        title: 'Stress-Free Shopping for Upper West & Beyond.',
-        subtitle: 'Shop sneakers, clothing, home appliances, phones, Upper West restaurants (Wa, Jirapa, Lawra, Tumu, Nandom), and vehicles/motor—with every item displaying its country name and local currency price.'
+        badge: 'GHANA CEDIS (GHS ₵) & US DOLLARS (USD $)',
+        title: 'Stress-Free Shopping in Ghana Cedis & US Dollars.',
+        subtitle: 'Shop sneakers, clothing, home appliances, phones with 2–3 photos & full specs, Upper West restaurants (Wa, Jirapa, Lawra, Tumu, Nandom), and vehicles/motor—priced in GHS (₵) and USD ($).'
       },
       {
         id: 'store',
         label: 'Store 🏬',
         badge: 'UPPER WEST HUBS & APPROVED SHOPS 🏬',
         title: 'Accessible Hubs & Verified Merchant Stores.',
-        subtitle: 'Easy pickup & delivery points across Wa, Jirapa, Lawra, Nandom & Tumu plus merchant stores approved by the site owner.'
+        subtitle: 'Easy pickup & delivery points across Wa, Jirapa, Lawra, Nandom & Tumu plus merchant stores approved by the site owner in GHS & USD.'
       },
       {
         id: 'men-sneakers',
         label: 'Men sneakers',
         badge: 'MEN’S FOOTWEAR VAULT',
         title: 'Iconic Men’s Sneakers & Performance Runners.',
-        subtitle: 'Sculpted court silhouettes and daily runners priced in each item’s country currency.'
+        subtitle: 'Sculpted court silhouettes and daily runners priced in GHS (₵) and USD ($).'
       },
       {
         id: 'women-sneakers',
         label: 'Women sneakers',
         badge: 'WOMEN’S FOOTWEAR EDIT',
         title: 'Elevated Women’s Sneakers & Everyday Icons.',
-        subtitle: 'Featherlight runners, suede terrace classics, and platform sneakers in local country currencies.'
+        subtitle: 'Featherlight runners, suede terrace classics, and platform sneakers in GHS (₵) and USD ($).'
       },
       {
         id: 'men-clothes',
         label: 'Men clothes 👔👕',
         badge: 'MENSWEAR & TAILORING 👔👕',
         title: 'Sharp Tailoring & Luxury Menswear Essentials.',
-        subtitle: 'Blazers, cotton tees, dress shirts, and trousers priced in local country currencies.'
+        subtitle: 'Blazers, cotton tees, dress shirts, and trousers priced in GHS (₵) and USD ($).'
       },
       {
         id: 'women-clothes',
         label: 'Women clothes 👗👘🥻🩲',
         badge: 'WOMENSWEAR & COUTURE 👗👘🥻🩲',
         title: 'Effortless Dresses, Silk Kimonos & Intimates.',
-        subtitle: 'Dresses, wraps, sarees, and everyday comfort essentials in country currencies.'
+        subtitle: 'Dresses, wraps, sarees, and everyday comfort essentials in GHS (₵) and USD ($).'
       },
       {
         id: 'home-appliance',
         label: 'Home appliance 📺',
         badge: 'SMART HOME & LIVING 📺',
         title: 'Next-Gen Home Appliances & Cinema Displays.',
-        subtitle: 'Smart TVs, espresso machines, air purifiers, and home appliances.'
+        subtitle: 'Smart TVs, espresso machines, air purifiers, and home appliances in GHS & USD.'
       },
       {
         id: 'new-phones',
         label: 'New phones 🤳',
-        badge: 'BRAND NEW FLAGSHIPS 🤳',
+        badge: 'BRAND NEW FLAGSHIPS · 3 PHOTOS & FULL SPECS 🤳',
         title: 'Factory-Sealed Flagship Smartphones.',
-        subtitle: 'Latest 5G smartphones with manufacturer warranty in local country currencies.'
+        subtitle: 'Inspect 2–3 angles, exact model numbers, processor, RAM, camera & battery specifications in GHS (₵) and USD ($).'
       },
       {
         id: 'old-phones',
         label: 'Old and used phones',
-        badge: 'CERTIFIED PRE-OWNED & USED',
+        badge: 'CERTIFIED PRE-OWNED · 3 PHOTOS & FULL SPECS',
         title: 'Certified Used & Refurbished Smartphones.',
-        subtitle: 'Tested pre-owned smartphones with verified battery health and warranty.'
+        subtitle: 'Tested pre-owned phones with verified battery health, model numbers, 2–3 photos, and full specifications in GHS & USD.'
       },
       {
         id: 'restaurants',
         label: 'Restaurants 🍽️',
         badge: 'UPPER WEST REGION & GLOBAL RESTAURANTS 🍽️',
         title: 'Upper West Restaurants & Signature Dishes.',
-        subtitle: 'Order directly from well-known Upper West spots—Upland Hotel Restaurant (Wa), Sem-B Fast Food (Wa), Dellagio Hotel Restaurant (Wa), Kumbiehi Forest Lodge & Restaurant (Wa), Royal Cosy Hills Safari Restaurant (Jirapa), and more in Ghana Cedis (GHS).'
+        subtitle: 'Order directly from well-known Upper West spots—Upland Hotel Restaurant (Wa), Sem-B Fast Food (Wa), Dellagio Hotel Restaurant (Wa), Kumbiehi Forest Lodge & Restaurant (Wa), Royal Cosy Hills Safari Restaurant (Jirapa), and more in GHS & USD.'
       },
       {
         id: 'vehicles-motor',
         label: 'Vehicles / Motor 🏍️🚗',
         badge: 'MOTORBIKES, TRICYCLES & VEHICLES 🏍️🚗',
         title: 'Reliable Motorbikes, Tricycles & Vehicles.',
-        subtitle: 'Commuter motorbikes, cargo tricycles, and passenger vehicles built for Upper West & regional roads in local currency.'
+        subtitle: 'Commuter motorbikes, cargo tricycles, and passenger vehicles built for Upper West & regional roads in GHS & USD.'
       }
     ];
 
-    // ==================== 3. CURATED CATALOG (Including Real Upper West Region Restaurants in Ghana GHS) ====================
+    // ==================== 3. CURATED CATALOG (PHONES WITH 3 PICTURES, MODELS, SPECS & DESCRIPTIONS) ====================
     const INITIAL_PRODUCTS = [
-      // MEN SNEAKERS (4)
+      // MEN SNEAKERS
       {
         id: 101,
         name: 'AeroStride Court Low Leather Sneakers',
@@ -932,13 +921,13 @@
         warranty: false,
         options: ['US 8.5', 'US 9', 'US 10', 'US 11'],
         image: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=800&q=80',
-        description: 'Engineered kinetic mesh and responsive propulsion plate from United States.'
+        description: 'Engineered kinetic mesh and responsive propulsion plate priced in USD.'
       },
       {
         id: 103,
         name: 'Heritage Retro High-Top OG',
         category: 'men-sneakers',
-        country: 'United Kingdom',
+        country: 'United States',
         price: 195,
         oldPrice: 225,
         rating: 4.9,
@@ -947,29 +936,29 @@
         storeName: 'KickVault Originals',
         freeShipping: true,
         warranty: false,
-        options: ['UK 7', 'UK 8', 'UK 9', 'UK 10'],
+        options: ['US 8', 'US 9', 'US 10', 'US 11'],
         image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80',
-        description: 'Iconic ankle-collar high-top in tumbled leather with vintage sail midsole.'
+        description: 'Iconic ankle-collar high-top in tumbled leather with vintage sail midsole in USD.'
       },
       {
         id: 104,
         name: 'UrbanTrek Suede Trail Sneaker',
         category: 'men-sneakers',
-        country: 'United Arab Emirates',
-        price: 620,
+        country: 'Ghana',
+        price: 780,
         oldPrice: null,
         rating: 4.7,
         reviews: 94,
-        badge: null,
-        storeName: 'LUXE & TECH Flagship',
+        badge: 'GHS Deal',
+        storeName: 'Wa Style & Sole',
         freeShipping: true,
         warranty: false,
         options: ['EU 41', 'EU 42', 'EU 43', 'EU 44'],
         image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=80',
-        description: 'Brushed suede sneaker in United Arab Emirates with high-traction outsole.'
+        description: 'Brushed suede sneaker in Ghana (GHS) with high-traction outsole.'
       },
 
-      // WOMEN SNEAKERS (4)
+      // WOMEN SNEAKERS
       {
         id: 201,
         name: 'CloudLift Pastel Platform Sneaker',
@@ -1002,13 +991,13 @@
         warranty: false,
         options: ['US 6', 'US 6.5', 'US 7', 'US 8', 'US 8.5'],
         image: 'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=800&q=80',
-        description: 'Breathable stretch knit slip-on trainer built for effortless movement.'
+        description: 'Breathable stretch knit slip-on trainer built for effortless movement in USD.'
       },
       {
         id: 203,
         name: 'Lumina Chunky Dad Trainer',
         category: 'women-sneakers',
-        country: 'France',
+        country: 'United States',
         price: 175,
         oldPrice: 210,
         rating: 4.7,
@@ -1017,34 +1006,34 @@
         storeName: 'KickVault Originals',
         freeShipping: true,
         warranty: false,
-        options: ['EU 37', 'EU 38', 'EU 39', 'EU 40'],
+        options: ['US 6', 'US 7', 'US 8', 'US 9'],
         image: 'https://images.unsplash.com/photo-1584735175315-9d5df23860e6?auto=format&fit=crop&w=800&q=80',
-        description: 'Sculpted retro-futuristic overlays in pearl white and silver metallic mesh.'
+        description: 'Sculpted retro-futuristic overlays in pearl white and silver metallic mesh in USD.'
       },
       {
         id: 204,
         name: 'Suede Court Classic Gum Sole',
         category: 'women-sneakers',
-        country: 'United Kingdom',
-        price: 119,
+        country: 'Ghana',
+        price: 690,
         oldPrice: null,
         rating: 4.9,
         reviews: 215,
         badge: 'Editor Pick',
-        storeName: 'LUXE & TECH Flagship',
+        storeName: 'Wa Style & Sole',
         freeShipping: true,
         warranty: false,
-        options: ['UK 4', 'UK 5', 'UK 6', 'UK 7'],
+        options: ['EU 37', 'EU 38', 'EU 39', 'EU 40'],
         image: 'https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=800&q=80',
-        description: 'Low-profile terrace sneaker in soft suede finished with a natural gum sole.'
+        description: 'Low-profile terrace sneaker in soft suede finished with a natural gum sole in GHS.'
       },
 
-      // MEN CLOTHES 👔👕 (4)
+      // MEN CLOTHES 👔👕
       {
         id: 301,
         name: 'Savile Tailored Merino Blazer 👔',
         category: 'men-clothes',
-        country: 'United Kingdom',
+        country: 'United States',
         price: 245,
         oldPrice: 299,
         rating: 4.9,
@@ -1055,7 +1044,7 @@
         warranty: false,
         options: ['S', 'M', 'L', 'XL'],
         image: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80',
-        description: 'Tailored Merino wool blazer with structured drape and breathable lining.'
+        description: 'Tailored Merino wool blazer with structured drape and breathable lining in USD.'
       },
       {
         id: 302,
@@ -1089,27 +1078,27 @@
         warranty: false,
         options: ['S', 'M', 'L', 'XL'],
         image: 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80',
-        description: 'Crisp poplin dress shirt with refined collar and tailored cuffs.'
+        description: 'Crisp poplin dress shirt with refined collar and tailored cuffs in USD.'
       },
       {
         id: 304,
         name: 'Tech-Wool Relaxed Pleated Trousers',
         category: 'men-clothes',
-        country: 'France',
-        price: 129,
-        oldPrice: 159,
+        country: 'Ghana',
+        price: 540,
+        oldPrice: 650,
         rating: 4.8,
         reviews: 89,
         badge: 'Sale',
-        storeName: 'LUXE & TECH Flagship',
+        storeName: 'Wa Style & Sole',
         freeShipping: true,
         warranty: false,
         options: ['38', '40', '42', '44'],
         image: 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=800&q=80',
-        description: 'Relaxed pleated trousers with stretch comfort and sharp front creases.'
+        description: 'Relaxed pleated trousers with stretch comfort and sharp front creases in GHS.'
       },
 
-      // WOMEN CLOTHES 👗👘🥻🩲 (4)
+      // WOMEN CLOTHES 👗👘🥻🩲
       {
         id: 401,
         name: 'Silk-Satin Draped Midi Dress 👗',
@@ -1131,8 +1120,8 @@
         id: 402,
         name: 'Botanical Jacquard Kimono Wrap 👘',
         category: 'women-clothes',
-        country: 'Japan',
-        price: 26800,
+        country: 'United States',
+        price: 189,
         oldPrice: null,
         rating: 4.8,
         reviews: 132,
@@ -1142,15 +1131,15 @@
         warranty: false,
         options: ['Free Size', 'Long Fit'],
         image: 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=800&q=80',
-        description: 'Woven jacquard kimono wrap from Japan with detachable waist sash.'
+        description: 'Woven jacquard kimono wrap with detachable waist sash in USD.'
       },
       {
         id: 403,
         name: 'Handloom Zari Festive Silk Saree 🥻',
         category: 'women-clothes',
-        country: 'India',
-        price: 18500,
-        oldPrice: 22900,
+        country: 'United States',
+        price: 229,
+        oldPrice: 279,
         rating: 5.0,
         reviews: 97,
         badge: 'Heritage Luxe',
@@ -1159,27 +1148,27 @@
         warranty: false,
         options: ['6.3m with Blouse'],
         image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80',
-        description: 'Handloom silk saree from India with traditional zari border and matching blouse piece.'
+        description: 'Handloom silk saree with traditional zari border and matching blouse piece in USD.'
       },
       {
         id: 404,
         name: 'Seamless Micro-Modal Lounge & Intimates Set 🩲',
         category: 'women-clothes',
-        country: 'United Arab Emirates',
-        price: 249,
-        oldPrice: 299,
+        country: 'Ghana',
+        price: 360,
+        oldPrice: 430,
         rating: 4.9,
         reviews: 341,
         badge: 'Ultra-Soft',
-        storeName: 'LUXE & TECH Flagship',
+        storeName: 'Wa Style & Sole',
         freeShipping: false,
         warranty: false,
         options: ['XS', 'S', 'M', 'L', 'XL'],
         image: 'https://images.unsplash.com/photo-1582533561751-ef6f6ab93a2e?auto=format&fit=crop&w=800&q=80',
-        description: 'Soft seamless micro-modal lounge and intimates set for everyday comfort.'
+        description: 'Soft seamless micro-modal lounge and intimates set in GHS for everyday comfort.'
       },
 
-      // HOME APPLIANCE 📺 (4)
+      // HOME APPLIANCE 📺
       {
         id: 501,
         name: 'VisionPro 55" 4K Smart LED TV 📺',
@@ -1212,15 +1201,15 @@
         warranty: true,
         options: ['Brushed Steel', 'Matte Black'],
         image: 'https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=800&q=80',
-        description: 'Dual-boiler espresso machine with integrated grinder and steam wand.'
+        description: 'Dual-boiler espresso machine with integrated grinder and steam wand in USD.'
       },
       {
         id: 503,
         name: 'PureAir H14 Smart HEPA Air Purifier',
         category: 'home-appliance',
-        country: 'Saudi Arabia',
-        price: 1049,
-        oldPrice: 1249,
+        country: 'United States',
+        price: 279,
+        oldPrice: 329,
         rating: 4.8,
         reviews: 193,
         badge: 'Quiet 22dB',
@@ -1229,30 +1218,31 @@
         warranty: true,
         options: ['Standard (800 sq ft)'],
         image: 'https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=800&q=80',
-        description: 'H14 HEPA smart air purifier with real-time air quality sensor and quiet night mode.'
+        description: 'H14 HEPA smart air purifier with real-time air quality sensor and quiet night mode in USD.'
       },
       {
         id: 504,
         name: 'RoboClean LiDAR Self-Emptying Vacuum',
         category: 'home-appliance',
-        country: 'United Kingdom',
-        price: 429,
-        oldPrice: 519,
+        country: 'Ghana',
+        price: 4950,
+        oldPrice: 5600,
         rating: 4.7,
         reviews: 229,
         badge: 'Smart Home',
-        storeName: 'LUXE & TECH Flagship',
+        storeName: 'Wa Home & Tech Hub',
         freeShipping: true,
         warranty: true,
         options: ['With Auto-Empty Dock'],
         image: 'https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=800&q=80',
-        description: 'LiDAR navigation robot vacuum and mop with hands-free auto-empty dock.'
+        description: 'LiDAR navigation robot vacuum and mop with hands-free auto-empty dock in GHS.'
       },
 
-      // NEW PHONES 🤳 (4)
+      // ==================== NEW PHONES 🤳 (3 Pictures, Models & Full Specifications) ====================
       {
         id: 601,
-        name: 'iPhone 16 Pro Max 256GB (Brand New) 🤳',
+        name: 'Apple iPhone 16 Pro Max (Brand New) 🤳',
+        model: 'Model A3296 · Natural Titanium',
         category: 'new-phones',
         country: 'Ghana',
         price: 19800,
@@ -1263,13 +1253,27 @@
         storeName: 'Wa Home & Tech Hub',
         freeShipping: true,
         warranty: true,
-        options: ['256GB', '512GB', '1TB'],
+        options: ['256GB · Natural Titanium', '512GB · Black Titanium', '1TB · Desert Titanium'],
         image: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=800&q=80',
-        description: 'Brand-new sealed smartphone in Ghana (GHS) with 5G support and warranty.'
+        images: [
+          'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1696446701796-da61225697cc?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=800&q=80'
+        ],
+        specs: [
+          { label: 'Model', value: 'iPhone 16 Pro Max (A3296)' },
+          { label: 'Display', value: '6.9" Super Retina XDR OLED, 120Hz ProMotion' },
+          { label: 'Chipset', value: 'Apple A18 Pro (3nm) 6-Core CPU / GPU' },
+          { label: 'Cameras', value: '48MP Fusion + 48MP Ultra-Wide + 12MP 5x Telephoto' },
+          { label: 'Battery & Port', value: '4,685 mAh · USB-C 3.2 · MagSafe Wireless' },
+          { label: 'Network & SIM', value: '5G Factory Unlocked · Nano-SIM + eSIM' }
+        ],
+        description: 'Brand-new, factory-sealed Apple iPhone 16 Pro Max (Model A3296) available in Wa & nationwide in Ghana Cedis (GHS). Features Grade 5 Titanium frame, Camera Control button, 4K120 Dolby Vision video, and 1-year official Apple warranty.'
       },
       {
         id: 602,
-        name: 'Galaxy S25 Ultra AI Titanium (New) 🤳',
+        name: 'Samsung Galaxy S25 Ultra 5G (Brand New) 🤳',
+        model: 'Model SM-S938U1 · Titanium Gray',
         category: 'new-phones',
         country: 'United States',
         price: 1149,
@@ -1280,49 +1284,91 @@
         storeName: 'LUXE & TECH Flagship',
         freeShipping: true,
         warranty: true,
-        options: ['256GB', '512GB', '1TB'],
+        options: ['256GB / 12GB RAM', '512GB / 12GB RAM', '1TB / 16GB RAM'],
         image: 'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=800&q=80',
-        description: 'Factory unlocked Ultra 5G smartphone with stylus and high-res quad camera.'
+        images: [
+          'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1678911820864-e2c567c655d7?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80'
+        ],
+        specs: [
+          { label: 'Model', value: 'Galaxy S25 Ultra (SM-S938U1)' },
+          { label: 'Display', value: '6.9" Dynamic LTPO AMOLED 2X, 120Hz, 2600 nits' },
+          { label: 'Processor', value: 'Snapdragon 8 Elite for Galaxy (3nm)' },
+          { label: 'Cameras', value: '200MP Main OIS + 50MP 5x Periscope + 50MP Ultra-Wide' },
+          { label: 'Battery', value: '5,000 mAh · 45W Fast Wired + 15W Wireless' },
+          { label: 'Extras', value: 'Built-in S Pen · IP68 Titanium · Galaxy AI' }
+        ],
+        description: 'Factory-unlocked Samsung Galaxy S25 Ultra (SM-S938U1) priced in US Dollars (USD). Built with a titanium armor frame, integrated S Pen stylus, 200MP pro-grade quad camera system, and 7 years of OS & security updates.'
       },
       {
         id: 603,
-        name: 'Pixel 9 Pro XL Obsidian (Brand New) 🤳',
+        name: 'Google Pixel 9 Pro XL 5G (Brand New) 🤳',
+        model: 'Model GZC4K · Obsidian Black',
         category: 'new-phones',
-        country: 'India',
-        price: 109999,
-        oldPrice: 124999,
+        country: 'United States',
+        price: 999,
+        oldPrice: 1099,
         rating: 4.8,
         reviews: 237,
         badge: 'AI Camera',
         storeName: 'LUXE & TECH Flagship',
         freeShipping: true,
         warranty: true,
-        options: ['256GB', '512GB'],
+        options: ['256GB / 16GB RAM', '512GB / 16GB RAM'],
         image: 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=80',
-        description: 'New flagship smartphone with bright OLED display and pro photography suite.'
+        images: [
+          'https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1565849904461-04a58ad377e0?auto=format&fit=crop&w=800&q=80'
+        ],
+        specs: [
+          { label: 'Model', value: 'Google Pixel 9 Pro XL (GZC4K)' },
+          { label: 'Display', value: '6.8" Super Actua LTPO OLED, 1–120Hz, 3000 nits' },
+          { label: 'Processor', value: 'Google Tensor G4 + Titan M2 Security Coprocessor' },
+          { label: 'Cameras', value: '50MP Octa PD + 48MP 5x Telephoto + 42MP Selfie' },
+          { label: 'Memory & Battery', value: '16GB RAM · 5,060 mAh · 37W Fast Charging' },
+          { label: 'Protection', value: 'Gorilla Glass Victus 2 · IP68 Water Resistant' }
+        ],
+        description: 'Factory-sealed Google Pixel 9 Pro XL (Model GZC4K) in Obsidian Black. Equipped with 16GB RAM for Gemini AI features, Super Res Zoom up to 30x, and an ultra-bright 3,000-nit Super Actua OLED display.'
       },
       {
         id: 604,
-        name: 'Galaxy Z Fold 6 5G Foldable Flagship 🤳',
+        name: 'Samsung Galaxy Z Fold 6 5G Foldable 🤳',
+        model: 'Model SM-F956B · Silver Shadow',
         category: 'new-phones',
-        country: 'United Arab Emirates',
-        price: 5999,
-        oldPrice: 6799,
+        country: 'Ghana',
+        price: 21400,
+        oldPrice: 23500,
         rating: 4.8,
         reviews: 145,
-        badge: 'Foldable',
-        storeName: 'LUXE & TECH Flagship',
+        badge: 'Foldable Flagship',
+        storeName: 'Wa Home & Tech Hub',
         freeShipping: true,
         warranty: true,
-        options: ['512GB', '1TB'],
+        options: ['512GB / 12GB RAM', '1TB / 12GB RAM'],
         image: 'https://images.unsplash.com/photo-1628744876497-eb30460be9f6?auto=format&fit=crop&w=800&q=80',
-        description: 'Foldable 5G smartphone with large inner display and multi-window productivity.'
+        images: [
+          'https://images.unsplash.com/photo-1628744876497-eb30460be9f6?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&w=800&q=80'
+        ],
+        specs: [
+          { label: 'Model', value: 'Galaxy Z Fold 6 (SM-F956B Dual SIM)' },
+          { label: 'Main Screen', value: '7.6" Foldable Dynamic AMOLED 2X, 120Hz' },
+          { label: 'Cover Screen', value: '6.3" Dynamic AMOLED 2X, 120Hz' },
+          { label: 'Processor', value: 'Snapdragon 8 Gen 3 for Galaxy · 12GB RAM' },
+          { label: 'Cameras', value: '50MP OIS Main + 12MP Ultra-Wide + 10MP 3x Zoom' },
+          { label: 'Battery & Hinge', value: '4,400 mAh · Dual-Rail FlexHinge · IP48' }
+        ],
+        description: 'Brand-new Samsung Galaxy Z Fold 6 (SM-F956B) in Ghana Cedis (GHS). Opens into a 7.6-inch tablet-grade workspace for multitasking, trading charts, documents, and cinema streaming.'
       },
 
-      // OLD AND USED PHONES (4)
+      // ==================== OLD AND USED PHONES (3 Pictures, Models & Full Specifications) ====================
       {
         id: 701,
-        name: 'iPhone 13 128GB — Certified Used (91% Batt)',
+        name: 'Apple iPhone 13 — Certified Used (91% Battery)',
+        model: 'Model A2633 · Midnight Black · Grade A+',
         category: 'old-phones',
         country: 'Ghana',
         price: 5950,
@@ -1333,13 +1379,27 @@
         storeName: 'Wa Home & Tech Hub',
         freeShipping: true,
         warranty: true,
-        options: ['128GB (Grade A+)', '256GB (Grade A+)'],
+        options: ['128GB (91% Batt)', '256GB (93% Batt)'],
         image: 'https://images.unsplash.com/photo-1632661674596-df8be070a5c5?auto=format&fit=crop&w=800&q=80',
-        description: 'Tested pre-owned iPhone in Ghana (GHS) with strong battery health, unlocked SIM, and warranty.'
+        images: [
+          'https://images.unsplash.com/photo-1632661674596-df8be070a5c5?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1591337676887-a217a6970a8a?auto=format&fit=crop&w=800&q=80'
+        ],
+        specs: [
+          { label: 'Model & Grade', value: 'iPhone 13 (A2633) · Grade A+ Clean' },
+          { label: 'Battery Health', value: '91% Original Apple Battery (Verified)' },
+          { label: 'Display', value: '6.1" Super Retina XDR OLED, Ceramic Shield' },
+          { label: 'Processor', value: 'Apple A15 Bionic · iOS 18 Ready' },
+          { label: 'Cameras', value: 'Dual 12MP Wide + Ultra-Wide · Cinematic Mode' },
+          { label: 'Included', value: 'Factory Unlocked (MTN/Telecel/AT) + USB-C Cable' }
+        ],
+        description: 'Clean foreign-used Apple iPhone 13 (Model A2633) in Wa, Ghana (GHS). Never opened or repaired, Face ID & True Tone 100% functional, 91% battery health, and backed by a 6-month store warranty.'
       },
       {
         id: 702,
-        name: 'iPhone 14 Pro 256GB — Verified Used',
+        name: 'Apple iPhone 14 Pro — Certified Used (94% Battery)',
+        model: 'Model A2890 · Deep Purple · Excellent',
         category: 'old-phones',
         country: 'United States',
         price: 629,
@@ -1350,16 +1410,30 @@
         storeName: 'LUXE & TECH Certified',
         freeShipping: true,
         warranty: true,
-        options: ['128GB (Good)', '256GB (Excellent)'],
+        options: ['128GB (Good · 90% Batt)', '256GB (Excellent · 94% Batt)'],
         image: 'https://images.unsplash.com/photo-1678685888221-cda773a3dcdb?auto=format&fit=crop&w=800&q=80',
-        description: 'Verified used smartphone with full diagnostic check, unlocked carrier status, and warranty.'
+        images: [
+          'https://images.unsplash.com/photo-1678685888221-cda773a3dcdb?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=800&q=80'
+        ],
+        specs: [
+          { label: 'Model & Grade', value: 'iPhone 14 Pro (A2890) · Excellent Condition' },
+          { label: 'Battery Health', value: '94% Peak Capacity · 42-Point Passed' },
+          { label: 'Display', value: '6.1" LTPO Super Retina XDR, 120Hz Dynamic Island' },
+          { label: 'Processor', value: 'Apple A16 Bionic (4nm) · 6GB RAM' },
+          { label: 'Cameras', value: '48MP ProRAW Main + 12MP 3x Telephoto + 12MP UW' },
+          { label: 'Warranty', value: '1-Year Certified Replacement Warranty' }
+        ],
+        description: 'Certified pre-owned Apple iPhone 14 Pro (Model A2890) in Deep Purple priced in USD. Inspected across 42 hardware diagnostics with 94% battery health, stainless steel edges, and Dynamic Island.'
       },
       {
         id: 703,
-        name: 'Galaxy S23 Ultra 512GB — Refurbished Mint',
+        name: 'Samsung Galaxy S23 Ultra — Refurbished Mint',
+        model: 'Model SM-S918U · Phantom Black · 93% Batt',
         category: 'old-phones',
-        country: 'United Kingdom',
-        price: 529,
+        country: 'United States',
+        price: 549,
         oldPrice: 799,
         rating: 4.9,
         reviews: 314,
@@ -1367,29 +1441,56 @@
         storeName: 'Metro Mobile Trade',
         freeShipping: true,
         warranty: true,
-        options: ['256GB', '512GB'],
+        options: ['256GB / 8GB RAM', '512GB / 12GB RAM'],
         image: 'https://images.unsplash.com/photo-1678911820864-e2c567c655d7?auto=format&fit=crop&w=800&q=80',
-        description: 'Mint refurbished Ultra phone in United Kingdom with 93% battery health and 1-year coverage.'
+        images: [
+          'https://images.unsplash.com/photo-1678911820864-e2c567c655d7?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&w=800&q=80'
+        ],
+        specs: [
+          { label: 'Model & Grade', value: 'Galaxy S23 Ultra (SM-S918U) · Mint Grade' },
+          { label: 'Battery Health', value: '93% Tested Capacity · 5,000 mAh' },
+          { label: 'Display', value: '6.8" QHD+ Dynamic AMOLED 2X, 120Hz' },
+          { label: 'Processor', value: 'Snapdragon 8 Gen 2 for Galaxy' },
+          { label: 'Cameras', value: '200MP Wide + 10MP 10x Optical Periscope Zoom' },
+          { label: 'Accessories', value: 'Original S Pen Included · Unlocked 5G' }
+        ],
+        description: 'Mint-condition refurbished Samsung Galaxy S23 Ultra (SM-S918U) priced in USD. Features zero screen burn-in, responsive built-in S Pen, 10x optical zoom camera, and 1-year warranty.'
       },
       {
         id: 704,
-        name: 'iPhone 12 Pro Max 256GB — Pre-Owned Deal',
+        name: 'Apple iPhone 12 Pro Max — Pre-Owned Deal',
+        model: 'Model A2411 · Pacific Blue · Grade A',
         category: 'old-phones',
-        country: 'Canada',
-        price: 569,
-        oldPrice: 849,
+        country: 'Ghana',
+        price: 4850,
+        oldPrice: 5600,
         rating: 4.7,
         reviews: 405,
         badge: 'Grade A · 89% Batt',
-        storeName: 'Metro Mobile Trade',
+        storeName: 'Wa Home & Tech Hub',
         freeShipping: true,
         warranty: true,
-        options: ['128GB', '256GB'],
+        options: ['128GB (89% Batt)', '256GB (91% Batt)'],
         image: 'https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=800&q=80',
-        description: 'Pre-owned flagship smartphone in Canada with tested cameras and unlocked network.'
+        images: [
+          'https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1632661674596-df8be070a5c5?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1591337676887-a217a6970a8a?auto=format&fit=crop&w=800&q=80'
+        ],
+        specs: [
+          { label: 'Model & Grade', value: 'iPhone 12 Pro Max (A2411) · Grade A' },
+          { label: 'Battery Health', value: '89% Original Battery · Full-Day Endurance' },
+          { label: 'Display', value: '6.7" Super Retina XDR OLED Display' },
+          { label: 'Processor', value: 'Apple A14 Bionic · 6GB RAM' },
+          { label: 'Cameras', value: 'Triple 12MP Pro Cameras + LiDAR Scanner' },
+          { label: 'Network', value: '5G Factory Unlocked · Physical SIM + eSIM' }
+        ],
+        description: 'Pre-owned Apple iPhone 12 Pro Max (Model A2411) in Pacific Blue priced in Ghana Cedis (GHS). Large 6.7-inch OLED display, triple pro cameras with LiDAR, tested Face ID, and 6-month warranty.'
       },
 
-      // RESTAURANTS 🍽️ (Real Upper West Region Restaurants in Wa, Jirapa, Lawra, Nandom & Tumu + Global)
+      // RESTAURANTS 🍽️ (Upper West Region Restaurants in GHS + USD Dining)
       {
         id: 801,
         name: 'Upland Hotel Special Tuo Zaafi (TZ) & Guinea Fowl 🍽️',
@@ -1456,7 +1557,7 @@
         warranty: false,
         options: ['Chef Plate (1 Person)', 'Family Safari Platter'],
         image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
-        description: 'Signature grilled bushmeat-style spiced beef, chicken skewers, and special fried rice from Royal Cosy Hills (Jirapa Dubai) in Jirapa, Upper West (GHS).'
+        description: 'Signature grilled spiced beef, chicken skewers, and special fried rice from Royal Cosy Hills Safari Restaurant in Jirapa, Upper West (GHS).'
       },
       {
         id: 805,
@@ -1528,40 +1629,23 @@
       },
       {
         id: 809,
-        name: 'Kyoto Wagyu & Salmon Sashimi Bento 🍽️',
+        name: 'Wagyu & Sashimi Chef Tasting Box 🍽️',
         category: 'restaurants',
-        country: 'Japan',
-        price: 3850,
+        country: 'United States',
+        price: 48,
         oldPrice: null,
         rating: 5.0,
         reviews: 329,
-        badge: 'Tokyo · Chef Special',
-        storeName: 'Kurogane Kitchen',
+        badge: 'Chef Special · USD',
+        storeName: 'LUXE & TECH Dining',
         freeShipping: true,
         warranty: false,
-        options: ['Standard Bento', 'Deluxe Sashimi Set'],
+        options: ['Standard Box', 'Deluxe Tasting Set'],
         image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80',
-        description: 'Artisanal Japanese bento box with seared wagyu, fresh sashimi, miso soup, and pickled sides in JPY.'
-      },
-      {
-        id: 810,
-        name: 'Soho Truffle Smash Burger & Fries 🍽️',
-        category: 'restaurants',
-        country: 'United Kingdom',
-        price: 18,
-        oldPrice: null,
-        rating: 4.8,
-        reviews: 274,
-        badge: 'London · Hot & Fresh',
-        storeName: 'Soho Burger & Co.',
-        freeShipping: true,
-        warranty: false,
-        options: ['Single Patty', 'Double Patty + Shake'],
-        image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80',
-        description: 'Crisp-edged double smash burger with aged cheddar, black truffle mayo, and rosemary fries in GBP.'
+        description: 'Chef tasting box with seared wagyu, fresh sashimi, and sides priced in USD.'
       },
 
-      // VEHICLES / MOTOR 🏍️🚗 (4)
+      // VEHICLES / MOTOR 🏍️🚗
       {
         id: 901,
         name: 'Haojue 125cc Commuter Motorbike (Brand New) 🏍️',
@@ -1617,18 +1701,18 @@
         id: 904,
         name: 'Adventure Dual-Sport Motorcycle 🏍️',
         category: 'vehicles-motor',
-        country: 'United Arab Emirates',
-        price: 24900,
-        oldPrice: 27500,
+        country: 'United States',
+        price: 6890,
+        oldPrice: 7450,
         rating: 4.9,
         reviews: 87,
-        badge: 'All-Terrain',
-        storeName: 'LUXE & TECH Flagship',
+        badge: 'All-Terrain · USD',
+        storeName: 'LUXE & TECH Motors',
         freeShipping: true,
         warranty: true,
         options: ['250cc Adventure', '400cc Touring'],
         image: 'https://images.unsplash.com/photo-1568772585407-9361bd9bf3a8?auto=format&fit=crop&w=800&q=80',
-        description: 'All-terrain dual-sport motorcycle priced in AED with long-travel suspension.'
+        description: 'All-terrain dual-sport motorcycle priced in USD with long-travel suspension.'
       }
     ];
 
@@ -1701,12 +1785,12 @@
       },
       {
         id: 'store-seed-6',
-        storeName: 'Wa Style & Sole',
+        storeName: 'Wa Home & Tech Hub',
         ownerName: 'Issahaku Dramani',
         contact: '+233 24 000 1122',
         country: 'Ghana',
-        category: 'men-sneakers',
-        tagline: 'Sneakers, cotton tees & dresses in Wa & Upper West (GHS)',
+        category: 'new-phones',
+        tagline: 'Brand-new & certified used phones, TVs & tech in Wa & Upper West (GHS)',
         verificationNote: 'Wa Municipal Business Permit #UW-4012.',
         status: 'approved',
         submittedAt: '2 days ago',
@@ -1730,9 +1814,9 @@
         storeName: 'Atelier Noir Couture',
         ownerName: 'Layla Hassan',
         contact: 'layla@ateliernoir.co',
-        country: 'France',
+        country: 'United States',
         category: 'women-clothes',
-        tagline: 'Hand-tailored evening dresses & silk wraps in EUR',
+        tagline: 'Hand-tailored evening dresses & silk wraps in USD',
         verificationNote: 'Fashion studio registration #AN-4410.',
         status: 'pending',
         submittedAt: '1 hour ago',
@@ -1740,14 +1824,32 @@
       }
     ];
 
-    let storeApplications = JSON.parse(localStorage.getItem('luxe_store_apps_v4')) || DEFAULT_STORE_APPLICATIONS;
-    let customProducts = JSON.parse(localStorage.getItem('luxe_custom_products_v4')) || [];
-    let PRODUCTS = [...customProducts, ...INITIAL_PRODUCTS];
+    function sanitizeStoreApplications(apps) {
+      return apps.map(app => ({
+        ...app,
+        country: normalizeAllowedCountry(app.country)
+      }));
+    }
+
+    function sanitizeProducts(items) {
+      return items.map(item => ({
+        ...item,
+        country: normalizeAllowedCountry(item.country)
+      }));
+    }
+
+    let storeApplications = sanitizeStoreApplications(
+      JSON.parse(localStorage.getItem('luxe_store_apps_ghs_usd_v2')) || DEFAULT_STORE_APPLICATIONS
+    );
+    let customProducts = sanitizeProducts(
+      JSON.parse(localStorage.getItem('luxe_custom_products_ghs_usd_v2')) || []
+    );
+    let PRODUCTS = [...customProducts, ...sanitizeProducts(INITIAL_PRODUCTS)];
 
     function saveMarketplaceData() {
-      localStorage.setItem('luxe_store_apps_v4', JSON.stringify(storeApplications));
-      localStorage.setItem('luxe_custom_products_v4', JSON.stringify(customProducts));
-      PRODUCTS = [...customProducts, ...INITIAL_PRODUCTS];
+      localStorage.setItem('luxe_store_apps_ghs_usd_v2', JSON.stringify(storeApplications));
+      localStorage.setItem('luxe_custom_products_ghs_usd_v2', JSON.stringify(customProducts));
+      PRODUCTS = [...customProducts, ...sanitizeProducts(INITIAL_PRODUCTS)];
     }
 
     // ==================== 5. APPLICATION STATE ====================
@@ -1762,7 +1864,7 @@
         warranty: false
       },
       cart: [],
-      wishlist: [801, 802, 901],
+      wishlist: [601, 701, 801, 901],
       promoApplied: false,
       adminUnlocked: false
     };
@@ -1820,8 +1922,9 @@
     }
 
     function filterByCountryQuick(countryName) {
-      document.getElementById('countryFilterSelect').value = countryName;
-      handleCountryFilter(countryName);
+      const normalized = normalizeAllowedCountry(countryName);
+      document.getElementById('countryFilterSelect').value = normalized;
+      handleCountryFilter(normalized);
       scrollToProducts();
     }
 
@@ -1829,9 +1932,9 @@
       document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // ==================== 8. FILTERING, COUNTRY, SEARCH & SORTING ====================
+    // ==================== 8. FILTERING, CURRENCY, SEARCH & SORTING ====================
     function handleCountryFilter(countryVal) {
-      state.selectedCountry = countryVal;
+      state.selectedCountry = countryVal === 'all' ? 'all' : normalizeAllowedCountry(countryVal);
       renderProducts();
     }
 
@@ -1898,7 +2001,7 @@
       selectCategory('all');
     }
 
-    // ==================== 9. PRODUCT, RESTAURANT & VEHICLE/MOTOR RENDERING ====================
+    // ==================== 9. PRODUCT, PHONE GALLERY, RESTAURANT & VEHICLE RENDERING ====================
     function renderProducts() {
       let filtered = PRODUCTS.filter(item => {
         if (state.activeCategory !== 'all' && state.activeCategory !== 'store') {
@@ -1909,7 +2012,8 @@
         }
         if (state.searchQuery) {
           const curr = getCountryCurrency(item.country);
-          const hay = `${item.name} ${item.description} ${item.badge || ''} ${item.category} ${item.storeName || ''} ${item.country} ${curr.code}`.toLowerCase();
+          const specsStr = (item.specs || []).map(s => `${s.label} ${s.value}`).join(' ');
+          const hay = `${item.name} ${item.model || ''} ${specsStr} ${item.description} ${item.badge || ''} ${item.category} ${item.storeName || ''} ${item.country} ${curr.code}`.toLowerCase();
           if (!hay.includes(state.searchQuery)) return false;
         }
         if (state.filters.sale && !item.oldPrice) return false;
@@ -1951,6 +2055,7 @@
         const oldPriceDisplay = product.oldPrice ? formatCountryPrice(product.oldPrice, product.country) : null;
         const isRestaurant = product.category === 'restaurants';
         const isMotor = product.category === 'vehicles-motor';
+        const galleryCount = Array.isArray(product.images) ? product.images.length : 1;
 
         let badgeBg = 'bg-slate-900/85';
         if (isRestaurant) badgeBg = 'bg-emerald-700/90';
@@ -1987,12 +2092,10 @@
 
                 <button
                   onclick="openQuickView(${product.id})"
-                  title="Quick View Details"
-                  class="absolute bottom-2 left-2 w-7 h-7 rounded-lg bg-white/95 hover:bg-white text-slate-700 shadow-xs flex items-center justify-center transition active:scale-90"
+                  title="View Photos & Specifications"
+                  class="absolute bottom-2 left-2 px-2 h-6 rounded-lg bg-white/95 hover:bg-white text-slate-800 shadow-xs flex items-center gap-1 text-[10px] font-bold transition active:scale-90"
                 >
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V6a2 2 0 012-2h2M4 16v2a2 2 0 002 2h2m8-16h2a2 2 0 012 2v2m0 8v2a2 2 0 01-2 2h-2"/>
-                  </svg>
+                  ${galleryCount > 1 ? `<span>📷 ${galleryCount} photos · Specs</span>` : `<span>Specs &amp; View</span>`}
                 </button>
               </div>
 
@@ -2007,10 +2110,12 @@
 
                 <h3
                   onclick="openQuickView(${product.id})"
-                  class="font-medium text-slate-800 text-xs sm:text-sm leading-snug line-clamp-2 cursor-pointer hover:text-blue-600 transition-colors"
+                  class="font-semibold text-slate-800 text-xs sm:text-sm leading-snug line-clamp-2 cursor-pointer hover:text-blue-600 transition-colors"
                 >
                   ${product.name}
                 </h3>
+
+                ${product.model ? `<p class="text-[10px] font-semibold text-indigo-600 mt-0.5 truncate">${product.model}</p>` : ''}
 
                 <div class="flex items-baseline gap-1.5 mt-1.5 flex-wrap">
                   <span class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight">${priceDisplay}</span>
@@ -2086,7 +2191,7 @@
     }
 
     function updateStudioCurrencyHint() {
-      const country = document.getElementById('newProdCountry').value;
+      const country = normalizeAllowedCountry(document.getElementById('newProdCountry').value);
       const curr = getCountryCurrency(country);
       document.getElementById('newProdPriceLabel').textContent = `Price (in ${curr.code}) *`;
     }
@@ -2139,7 +2244,7 @@
         lockedView.classList.add('hidden');
         unlockedView.classList.remove('hidden');
 
-        document.getElementById('studioStoreTitle').textContent = `${myStore.storeName} (${curr.flag} ${myStore.country})`;
+        document.getElementById('studioStoreTitle').textContent = `${myStore.storeName} (${curr.flag} ${curr.code})`;
         document.getElementById('studioStoreSub').textContent = `${myStore.tagline} · Currency: ${curr.code}`;
         document.getElementById('newProdCountry').value = myStore.country;
         updateStudioCurrencyHint();
@@ -2162,7 +2267,7 @@
       const storeName = document.getElementById('appStoreName').value.trim();
       const ownerName = document.getElementById('appOwnerName').value.trim();
       const contact = document.getElementById('appContact').value.trim();
-      const country = document.getElementById('appCountry').value;
+      const country = normalizeAllowedCountry(document.getElementById('appCountry').value);
       const category = document.getElementById('appCategory').value;
       const tagline = document.getElementById('appTagline').value.trim();
       const verificationNote = document.getElementById('appVerificationNote').value.trim();
@@ -2186,7 +2291,7 @@
       saveMarketplaceData();
       updateApprovalBadges();
       refreshSellerModalUI();
-      showToast(`Store "${storeName}" (${country}) submitted! Awaiting owner approval.`);
+      showToast(`Store "${storeName}" (${getCountryCurrency(country).code}) submitted! Awaiting owner approval.`);
     }
 
     function publishSellerProduct(e) {
@@ -2198,30 +2303,55 @@
       }
 
       const name = document.getElementById('newProdName').value.trim();
-      const country = document.getElementById('newProdCountry').value;
+      const country = normalizeAllowedCountry(document.getElementById('newProdCountry').value);
       const category = document.getElementById('newProdCategory').value;
       const price = parseFloat(document.getElementById('newProdPrice').value);
-      const badge = document.getElementById('newProdBadge').value.trim() ||
+      const model = document.getElementById('newProdModel').value.trim();
+      const badge = model ||
         (category === 'restaurants' ? 'Upper West Dish' : category === 'vehicles-motor' ? 'Motor / Vehicle' : 'Seller Store');
       const optionsRaw = document.getElementById('newProdOptions').value.trim();
       const imageInput = document.getElementById('newProdImage').value.trim();
+      const specsRaw = document.getElementById('newProdSpecs').value.trim();
       const description = document.getElementById('newProdDesc').value.trim();
 
       const fallbackImages = {
-        'men-sneakers': 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80',
-        'women-sneakers': 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=800&q=80',
-        'men-clothes': 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80',
-        'women-clothes': 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80',
-        'home-appliance': 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=800&q=80',
-        'new-phones': 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=800&q=80',
-        'old-phones': 'https://images.unsplash.com/photo-1678685888221-cda773a3dcdb?auto=format&fit=crop&w=800&q=80',
-        'restaurants': 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
-        'vehicles-motor': 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80'
+        'men-sneakers': ['https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80'],
+        'women-sneakers': ['https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=800&q=80'],
+        'men-clothes': ['https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80'],
+        'women-clothes': ['https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80'],
+        'home-appliance': ['https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=800&q=80'],
+        'new-phones': [
+          'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1696446701796-da61225697cc?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=800&q=80'
+        ],
+        'old-phones': [
+          'https://images.unsplash.com/photo-1678685888221-cda773a3dcdb?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1632661674596-df8be070a5c5?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1591337676887-a217a6970a8a?auto=format&fit=crop&w=800&q=80'
+        ],
+        'restaurants': ['https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80'],
+        'vehicles-motor': ['https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80']
       };
+
+      const parsedImages = imageInput
+        ? imageInput.split(',').map(u => u.trim()).filter(Boolean)
+        : fallbackImages[category];
+
+      const parsedSpecs = specsRaw
+        ? specsRaw.split(',').map(part => {
+            const [k, ...rest] = part.split(':');
+            return {
+              label: (k || 'Spec').trim(),
+              value: rest.length ? rest.join(':').trim() : (k || '').trim()
+            };
+          })
+        : [];
 
       const newProduct = {
         id: Date.now(),
         name,
+        model: model || null,
         category,
         country,
         price,
@@ -2233,7 +2363,9 @@
         freeShipping: true,
         warranty: category.includes('phone') || category === 'home-appliance' || category === 'vehicles-motor',
         options: optionsRaw ? optionsRaw.split(',').map(s => s.trim()).filter(Boolean) : ['Standard'],
-        image: imageInput || fallbackImages[category],
+        image: parsedImages[0],
+        images: parsedImages,
+        specs: parsedSpecs,
         description
       };
 
@@ -2244,7 +2376,7 @@
       e.target.reset();
       document.getElementById('newProdCountry').value = myStore.country;
       updateStudioCurrencyHint();
-      showToast(`"${name}" published in ${formatCountryPrice(price, country)} (${country})!`);
+      showToast(`"${name}" published in ${formatCountryPrice(price, country)}!`);
     }
 
     function renderSellerOwnProducts(storeName) {
@@ -2260,7 +2392,7 @@
             <img src="${item.image}" alt="${item.name}" class="w-10 h-10 rounded-lg object-cover shrink-0" />
             <div class="min-w-0">
               <p class="text-xs font-bold text-slate-900 truncate">${item.name}</p>
-              <p class="text-[11px] text-slate-500">${formatCountryPrice(item.price, item.country)} · ${item.country}</p>
+              <p class="text-[11px] text-slate-500">${formatCountryPrice(item.price, item.country)} · ${getCountryCurrency(item.country).code}</p>
             </div>
           </div>
           <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold shrink-0">Live</span>
@@ -2369,7 +2501,7 @@
                 <div class="flex items-center gap-2 flex-wrap">
                   <h5 class="text-sm font-bold text-slate-900">${app.storeName}</h5>
                   ${statusBadge}
-                  <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-800 text-[10px] font-bold">${curr.flag} ${app.country} (${curr.code})</span>
+                  <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-800 text-[10px] font-bold">${curr.flag} ${curr.code}</span>
                   ${app.isCurrentUser ? '<span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 text-[10px] font-bold">Your Request</span>' : ''}
                 </div>
                 <p class="text-xs text-slate-600 mt-0.5">Owner: <strong>${app.ownerName}</strong> · ${app.contact} · Dept: <span class="font-semibold">${app.category}</span></p>
@@ -2386,7 +2518,7 @@
               ${
                 app.status !== 'approved'
                   ? `<button onclick="decideStoreApplication('${app.id}', 'approved')" class="px-3.5 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">✓ Approve Store</button>`
-                  : `<button onclick="decideStoreApplication('${app.id}', 'pending')" class="px-3 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-semibold transition">Pause / Revoke</button>`
+                  : `<button onclick="decideStoreApplication('${app.id}', 'pending')" class="px-3.5 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-semibold transition">Pause / Revoke</button>`
               }
               ${
                 app.status !== 'rejected'
@@ -2411,7 +2543,7 @@
             <div>
               <div class="flex items-center justify-between gap-2">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">✓ Owner Verified</span>
-                <span class="text-[11px] font-semibold text-slate-600">${curr.flag} ${store.country} · ${curr.code}</span>
+                <span class="text-[11px] font-semibold text-slate-600">${curr.flag} ${curr.code}</span>
               </div>
               <h4 class="font-bold text-base text-slate-900 mt-2">${store.storeName}</h4>
               <p class="text-xs text-slate-500 mt-1">${store.tagline}</p>
@@ -2433,8 +2565,24 @@
       scrollToProducts();
     }
 
-    // ==================== 12. QUICK VIEW MODAL ====================
+    // ==================== 12. QUICK VIEW MODAL (MULTI-PHOTO GALLERY, MODELS & SPECIFICATIONS) ====================
     let selectedModalOption = null;
+
+    function switchQuickViewPhoto(thumbBtn, imgUrl, indexLabel) {
+      const mainImg = document.getElementById('quickViewMainImage');
+      if (mainImg) mainImg.src = imgUrl;
+
+      const caption = document.getElementById('quickViewPhotoCaption');
+      if (caption) caption.textContent = indexLabel;
+
+      const thumbs = document.querySelectorAll('.qv-thumb-btn');
+      thumbs.forEach(btn => {
+        btn.classList.remove('ring-2', 'ring-blue-600', 'opacity-100');
+        btn.classList.add('opacity-70');
+      });
+      thumbBtn.classList.add('ring-2', 'ring-blue-600', 'opacity-100');
+      thumbBtn.classList.remove('opacity-70');
+    }
 
     function openQuickView(productId) {
       const product = PRODUCTS.find(p => p.id === productId);
@@ -2445,44 +2593,109 @@
       const curr = getCountryCurrency(product.country);
       const priceDisplay = formatCountryPrice(product.price, product.country);
       const oldPriceDisplay = product.oldPrice ? formatCountryPrice(product.oldPrice, product.country) : null;
+      const gallery = Array.isArray(product.images) && product.images.length > 0 ? product.images : [product.image];
+      const specsList = Array.isArray(product.specs) ? product.specs : [];
 
       document.getElementById('quickViewContent').innerHTML = `
-        <div class="bg-slate-100 aspect-square md:aspect-auto md:h-full relative">
-          <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover" />
-          ${product.badge ? `<span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-brand-900 text-white">${product.badge}</span>` : ''}
+        <div class="bg-slate-100 p-4 sm:p-5 flex flex-col justify-between">
+          <div class="relative aspect-square rounded-2xl overflow-hidden bg-white shadow-xs">
+            <img id="quickViewMainImage" src="${gallery[0]}" alt="${product.name}" class="w-full h-full object-cover transition-all duration-300" />
+            ${product.badge ? `<span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-brand-900 text-white">${product.badge}</span>` : ''}
+            <span id="quickViewPhotoCaption" class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-900/80 text-white">
+              Photo 1 of ${gallery.length}
+            </span>
+          </div>
+
+          ${
+            gallery.length > 1
+              ? `<div class="grid grid-cols-3 gap-2.5 mt-3">
+                  ${gallery
+                    .map(
+                      (imgUrl, i) => `
+                      <button
+                        type="button"
+                        onclick="switchQuickViewPhoto(this, '${imgUrl}', 'Photo ${i + 1} of ${gallery.length}')"
+                        class="qv-thumb-btn relative aspect-square rounded-xl overflow-hidden bg-white border border-slate-200 transition ${
+                          i === 0 ? 'ring-2 ring-blue-600 opacity-100' : 'opacity-70 hover:opacity-100'
+                        }"
+                      >
+                        <img src="${imgUrl}" alt="View ${i + 1}" class="w-full h-full object-cover" />
+                        <span class="absolute bottom-1 right-1 px-1.5 py-0.2 rounded bg-black/65 text-white text-[9px] font-bold">View ${i + 1}</span>
+                      </button>
+                    `
+                    )
+                    .join('')}
+                </div>`
+              : ''
+          }
         </div>
-        <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+
+        <div class="p-6 sm:p-7 flex flex-col justify-between space-y-4">
           <div>
             <div class="flex items-center gap-2 text-xs text-slate-500 font-semibold uppercase tracking-wider flex-wrap">
-              <span>${curr.flag} ${product.country} (${curr.code})</span>
+              <span>${curr.flag} ${curr.code}</span>
               <span>•</span>
               <span>${product.storeName || 'LUXE & TECH Flagship'}</span>
               <span>•</span>
               <span class="text-amber-500">★ ${product.rating}</span>
             </div>
-            <h3 class="text-2xl font-bold text-slate-900 mt-1.5">${product.name}</h3>
-            <div class="flex items-baseline gap-2.5 mt-3">
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1.5">${product.name}</h3>
+
+            ${
+              product.model
+                ? `<div class="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 border border-indigo-200/80 text-xs font-bold text-indigo-800">
+                    <span>📱 ${product.model}</span>
+                  </div>`
+                : ''
+            }
+
+            <div class="flex items-baseline gap-2.5 mt-2.5">
               <span class="text-2xl font-extrabold text-slate-900">${priceDisplay}</span>
               ${oldPriceDisplay ? `<span class="text-sm text-slate-400 line-through">${oldPriceDisplay}</span>` : ''}
             </div>
-            <p class="text-sm text-slate-600 leading-relaxed mt-4">${product.description}</p>
 
-            <div class="mt-5">
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Select Option / Size / Portion</label>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3">${product.description}</p>
+
+            ${
+              specsList.length > 0
+                ? `<div class="mt-4 rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5">
+                    <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-700 mb-2">Technical Specifications</h4>
+                    <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2 text-xs">
+                      ${specsList
+                        .map(
+                          spec => `
+                          <div class="bg-white p-2 rounded-xl border border-slate-200/60">
+                            <dt class="text-[10px] font-bold uppercase text-slate-400">${spec.label}</dt>
+                            <dd class="font-semibold text-slate-800 mt-0.5">${spec.value}</dd>
+                          </div>
+                        `
+                        )
+                        .join('')}
+                    </dl>
+                  </div>`
+                : ''
+            }
+
+            <div class="mt-4">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Select Storage / Model Option</label>
               <div id="modalOptionsGroup" class="flex flex-wrap gap-2">
-                ${product.options.map((opt, idx) => `
-                  <button
-                    type="button"
-                    onclick="selectModalOption(this, '${opt}')"
-                    class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${
-                      idx === 0
-                        ? 'border-blue-600 bg-blue-50 text-blue-700'
-                        : 'border-slate-200 text-slate-700 hover:border-slate-400'
-                    }"
-                  >
-                    ${opt}
-                  </button>
-                `).join('')}
+                ${product.options
+                  .map(
+                    (opt, idx) => `
+                    <button
+                      type="button"
+                      onclick="selectModalOption(this, '${opt}')"
+                      class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${
+                        idx === 0
+                          ? 'border-blue-600 bg-blue-50 text-blue-700'
+                          : 'border-slate-200 text-slate-700 hover:border-slate-400'
+                      }"
+                    >
+                      ${opt}
+                    </button>
+                  `
+                  )
+                  .join('')}
               </div>
             </div>
           </div>
@@ -2523,12 +2736,13 @@
       document.getElementById('quickViewModal').classList.add('hidden');
     }
 
-    // ==================== 13. SHOPPING CART LOGIC (Grouped by Country Currency) ====================
+    // ==================== 13. SHOPPING CART LOGIC (GHS & USD Totals) ====================
     function addToCart(productId, chosenOption = null) {
       const product = PRODUCTS.find(p => p.id === productId);
       if (!product) return;
 
       const option = chosenOption || product.options[0];
+      const normalizedCountry = normalizeAllowedCountry(product.country);
       const existing = state.cart.find(item => item.id === productId && item.option === option);
 
       if (existing) {
@@ -2538,7 +2752,7 @@
           id: product.id,
           name: product.name,
           price: product.price,
-          country: product.country,
+          country: normalizedCountry,
           image: product.image,
           option,
           qty: 1
@@ -2546,7 +2760,7 @@
       }
 
       updateCartUI();
-      showToast(`Added "${product.name}" (${formatCountryPrice(product.price, product.country)})`);
+      showToast(`Added "${product.name}" (${formatCountryPrice(product.price, normalizedCountry)})`);
     }
 
     function updateCartQty(index, delta) {
@@ -2594,7 +2808,7 @@
           <div class="text-center py-16">
             <div class="w-16 h-16 mx-auto rounded-full bg-slate-100 flex items-center justify-center text-2xl mb-3">🛍️</div>
             <h4 class="font-bold text-slate-900">Your bag is empty</h4>
-            <p class="text-xs text-slate-500 mt-1 max-w-xs mx-auto">Explore products, Upper West restaurant meals, and vehicles/motor in Ghana Cedis (GHS) and other country currencies.</p>
+            <p class="text-xs text-slate-500 mt-1 max-w-xs mx-auto">Explore phones, Upper West restaurant meals, fashion, and vehicles/motor in Ghana Cedis (GHS ₵) and US Dollars (USD $).</p>
             <button onclick="toggleCartDrawer(false)" class="mt-5 px-5 py-2.5 rounded-full bg-slate-900 text-white text-xs font-semibold hover:bg-blue-600 transition">
               Start Exploring
             </button>
@@ -2616,7 +2830,7 @@
               </div>
               <div class="flex items-center gap-1.5 mt-1 flex-wrap">
                 <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] font-semibold text-slate-600">${item.option}</span>
-                <span class="text-[10px] font-semibold text-slate-500">${curr.flag} ${item.country}</span>
+                <span class="text-[10px] font-semibold text-slate-500">${curr.flag} ${curr.code}</span>
               </div>
               <div class="flex items-center justify-between mt-2.5">
                 <div class="inline-flex items-center border border-slate-200 rounded-full bg-white">
@@ -2633,8 +2847,9 @@
 
       const totalsByCountry = {};
       state.cart.forEach(item => {
-        if (!totalsByCountry[item.country]) totalsByCountry[item.country] = 0;
-        totalsByCountry[item.country] += item.price * item.qty;
+        const c = normalizeAllowedCountry(item.country);
+        if (!totalsByCountry[c]) totalsByCountry[c] = 0;
+        totalsByCountry[c] += item.price * item.qty;
       });
 
       const discountMult = state.promoApplied ? 0.8 : 1;
@@ -2644,7 +2859,7 @@
           const finalAmt = sub * discountMult;
           return `
             <div class="flex justify-between items-center py-1 border-b border-slate-200/70 last:border-none">
-              <span class="text-xs font-semibold text-slate-600">${curr.flag} ${country} (${curr.code})</span>
+              <span class="text-xs font-semibold text-slate-600">${curr.flag} ${curr.code}</span>
               <span class="text-sm font-extrabold text-slate-900">${formatCountryPrice(finalAmt, country)}</span>
             </div>
           `;
@@ -2665,7 +2880,7 @@
       state.promoApplied = false;
       updateCartUI();
       toggleCartDrawer(false);
-      showToast('Order confirmed in each item’s local country currency!');
+      showToast('Order confirmed in GHS (₵) / USD ($)!');
     }
 
     // ==================== 14. WISHLIST LOGIC ====================
@@ -2713,7 +2928,7 @@
           <div class="text-center py-16">
             <div class="w-16 h-16 mx-auto rounded-full bg-rose-50 text-rose-500 flex items-center justify-center text-2xl mb-3">♥</div>
             <h4 class="font-bold text-slate-900">No saved items yet</h4>
-            <p class="text-xs text-slate-500 mt-1">Tap the heart icon on any product, meal, or vehicle/motor item to save it here.</p>
+            <p class="text-xs text-slate-500 mt-1">Tap the heart icon on any phone, meal, or vehicle/motor item to save it here.</p>
           </div>
         `;
         return;
@@ -2724,7 +2939,7 @@
           <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
           <div class="flex-1 min-w-0">
             <h5 class="text-xs font-bold text-slate-900 truncate">${item.name}</h5>
-            <p class="text-[11px] text-slate-500">${item.country}</p>
+            <p class="text-[11px] text-slate-500">${item.model ? item.model : getCountryCurrency(item.country).code}</p>
             <p class="text-sm font-extrabold text-blue-600 mt-0.5">${formatCountryPrice(item.price, item.country)}</p>
             <div class="flex items-center gap-2 mt-2">
               <button onclick="addToCart(${item.id}); toggleWishlistDrawer(false); toggleCartDrawer(true);" class="px-3 py-1 rounded-full bg-slate-900 text-white text-[11px] font-semibold hover:bg-blue-600 transition">
